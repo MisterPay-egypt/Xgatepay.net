@@ -1,708 +1,827 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '2442673623179201');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2442673623179201&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>تأكيد الطلب | Xgatepay.com</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        fontFamily: {
-          sans: ['Tajawal', 'Cairo', 'Inter', 'sans-serif'],
-        }
-      }
-    }
-  }
-</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XGatePay - بوابة دفع رقمية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap');
-*{box-sizing:border-box}
-body{margin:0;background:#ffffff;font-family:'Tajawal',Cairo,Inter,sans-serif;color:#111827;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-button,input{font-family:'Tajawal',Cairo,Inter,sans-serif}
-button{cursor:pointer}
-.hidden{display:none!important}
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Cairo', 'Segoe UI', Tahoma, sans-serif;}
+body {background:#D44B83; color:#fff; overflow-x:hidden; transition:background 0.25s ease, color 0.25s ease;}
 
-.bg-decor{position:fixed;inset:0;z-index:0;pointer-events:none;background:#ffffff}
-.page{max-width:480px;margin:0 auto;padding:12px 16px 56px;position:relative;z-index:2}
-
-/* علامة مائية ثابتة أسفل يمين الشاشة بتبرق ومنورة بدون خلفية */
-@keyframes wmShine{
-  0%, 100%{
-    opacity:.72;
-    text-shadow:0 0 8px rgba(37,99,235,.35), 0 0 18px rgba(96,165,250,.25);
-    filter:brightness(1);
-  }
-  50%{
-    opacity:1;
-    text-shadow:0 0 12px rgba(29,78,216,.75), 0 0 24px rgba(147,197,253,.7), 0 0 34px rgba(251,191,36,.35);
-    filter:brightness(1.25);
-  }
+/* الهيدر الأبيض */
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 5%;
+  background:#FFFFFF;
+  color:#7D2248;
+  border-bottom:1px solid #F2D2E0;
+  box-shadow:0 4px 16px rgba(110,20,58,0.1);
+  position:sticky;
+  top:0;
+  z-index:50;
+  gap:10px;
 }
-.fixed-watermark{
-  position:fixed;
-  bottom:14px;
-  right:16px;
-  z-index:45;
-  pointer-events:none;
-  direction:ltr;
-  font-family:Inter,sans-serif;
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:.4px;
-  color:#1e40af;
-  background:transparent;
-  border:0;
-  padding:2px 4px;
-  animation:wmShine 2.4s ease-in-out infinite;
-}
-
-/* كارت رئيسي أبيض يضم العناصر المتقاربة وداخله حاويات رمادي خفيف */
-.group-card{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:12px;margin-bottom:14px;box-shadow:0 2px 10px rgba(17,24,39,.03)}
-.soft-zone{background:#f7f8fa;border:1px solid #eceef2;border-radius:10px;padding:10px}
-.soft-zone + .soft-zone{margin-top:8px}
-
-/* هيدر علوي ولوجو XGP بحروف نيلية صريحة بدون خلفية */
-.top-intro-header{min-height:66px;padding:6px 10px 8px;display:flex;justify-content:space-between;align-items:center;position:relative}
-.brand-lockup{display:flex;flex-direction:column;align-items:flex-end;direction:ltr}
-.logo-text{
-  font-family:Inter,sans-serif;
+.logo {display:inline-flex; align-items:baseline; gap:4px; font-size:18px; font-weight:900; color:#7D2248; letter-spacing:-0.3px; flex-shrink:0; position:relative;}
+.logo-mark {
+  background:none;
+  border:none;
+  box-shadow:none;
+  padding:0;
+  color:#B33468;
+  font-size:10.5px;
   font-weight:900;
-  font-size:25px;
-  letter-spacing:.8px;
+  letter-spacing:0.8px;
   line-height:1;
-  color:#1d4ed8;
-  background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#3b82f6 100%);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
+  transform:translateY(-6px);
+  display:inline-block;
 }
-.brand-lockup small{font-family:Inter,sans-serif;font-size:10px;font-weight:600;color:#6b7280;letter-spacing:.15px;margin-top:3px;line-height:1}
+nav {display:flex; gap:22px; font-size:14px; font-weight:700;}
+nav a {color:#6E1D3F; text-decoration:none; transition:color 0.2s; white-space:nowrap;}
+nav a:hover {color:#D44B83;}
 
-.head-icons{display:flex;align-items:center;gap:12px}
-.bag{position:relative;width:24px;height:26px;display:grid;place-items:center}
-.bag svg{width:22px;height:22px;fill:#0a1f44}
-.bag i{position:absolute;top:-5px;right:-4px;width:17px;height:17px;border-radius:50%;background:#0a1f44;color:#fff;font-style:normal;font-size:10px;font-weight:700;display:grid;place-items:center;font-family:Inter}
-.menu{width:32px;height:32px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;border-radius:7px;border:1px solid #e5e7eb;background:#f8f9fb}
-.menu:hover{background:#f1f3f6}
-.menu i{display:block;width:16px;height:2px;background:#0a1f44;border-radius:3px}
-.nav-dropdown{position:absolute;top:62px;left:8px;width:215px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.12);padding:6px;z-index:50}
-.nav-item{width:100%;border:0;background:transparent;padding:8px 10px;border-radius:7px;text-align:right;font-size:12.5px;font-weight:600;color:#111827;display:flex;align-items:center;justify-content:space-between}
-.nav-item:hover{background:#f3f4f6}
-.nav-item.danger{color:#dc2626}
-.nav-item svg{width:17px;height:17px;flex-shrink:0}
-.nav-item.danger svg{fill:#d84a2a}
+.header-actions {display:flex; align-items:center; gap:6px; flex-shrink:0;}
+.btn-top {
+  background:#FFF0F6;
+  color:#7D2248;
+  height:30px;
+  padding:0 9px;
+  border-radius:16px;
+  font-weight:700;
+  font-size:11px;
+  border:1px solid #F2C2D6;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  transition:all 0.2s ease;
+  white-space:nowrap;
+  line-height:1;
+}
+.btn-top:hover {background:#FFE0ED; border-color:#D44B83;}
+.btn-top svg {width:13px; height:13px; flex-shrink:0;}
 
-/* منطقة Express Checkout مدمجة في حاوية رمادي خفيف */
-.exp-title{text-align:center;font-size:11px;letter-spacing:1.1px;font-weight:700;color:#4b5563;margin:0 0 8px;font-family:Inter}
-.exp-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;direction:ltr}
-.exp{height:38px;border:0;border-radius:6px;font-family:Inter;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;gap:3px}
-.exp.shop{background:#5a31f4;color:#fff}
-.exp.shop em{font-style:normal;background:#fff;color:#5a31f4;font-size:8.5px;padding:1.5px 4px;border-radius:3px;font-weight:800}
-.exp.paypal{background:#ffc439;color:#003087}
-.exp.gpay{background:#000;color:#fff}
-.exp.gpay i{font-style:normal;color:#4285f4}.exp.gpay b{color:#ea4335}.exp.gpay u{text-decoration:none;color:#fbbc05}.exp.gpay s{text-decoration:none;color:#34a853}
-.or-row{display:flex;align-items:center;gap:10px;margin:10px 0 8px;color:#9ca3af;font-size:11.5px;font-weight:600}
-.or-row:before,.or-row:after{content:"";flex:1;height:1px;background:#e5e7eb}
+.lang-btn {
+  padding:0 8px;
+  gap:4px;
+  font-weight:800;
+  letter-spacing:0.3px;
+}
+.lang-code {font-size:10px; font-weight:900; line-height:1;}
 
-.brands{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;direction:ltr}
-.brand-ic{height:21px;padding:0 7px;border:1px solid #e5e7eb;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:Inter;font-size:8px;font-weight:700;background:#fff;color:#333;letter-spacing:.2px}
-.brand-ic.visa{color:#1a1f71;font-style:italic;font-size:9.5px}
-.brand-ic.mc{font-size:0}.brand-ic.mc i{width:9px;height:9px;border-radius:50%;background:#eb001b;display:block}.brand-ic.mc b{width:9px;height:9px;border-radius:50%;background:#f79e1b;display:block;margin-left:-4px;opacity:.9}
-.brand-ic.amex{background:#2e77bb;color:#fff;font-size:7.5px}
-.brand-ic.discover{font-size:7.5px}
+.cart-icon {
+  background:#B33468;
+  color:#fff;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  user-select:none;
+  cursor:pointer;
+  transition:transform 0.2s ease;
+  flex-shrink:0;
+}
+.cart-icon:hover {transform:scale(1.06);}
+.cart-icon svg {width:14px; height:14px;}
 
-/* صور المقدمة ووسائل الدفع متقاربة داخل خلفية رمادي خفيف */
-.exp-img-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;direction:ltr;margin-top:6px}
-.exp-img-btn{height:44px;border:1px solid #e5e7eb;border-radius:7px;background:#ffffff;padding:4px 6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.exp-img-btn img{width:100%;height:100%;object-fit:contain;display:block}
-.pay-strip-wrap{background:#ffffff;border:1px solid #e5e7eb;border-radius:7px;padding:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
-.pay-strip-wrap::-webkit-scrollbar{display:none}
-.pay-strip{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:max-content;direction:ltr}
-.pm-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px 9px;border-right:1px solid #eceef2;min-width:56px}
-.pm-item:last-child{border-right:0}
-.pm-vf-img{width:20px;height:20px;object-fit:contain;border-radius:4px;display:block}
-.pm-vf-txt{font-family:Inter,sans-serif;font-size:8px;font-weight:700;color:#e60000;line-height:1.05;text-align:center}
-.pm-usdt-ic{width:19px;height:19px;border-radius:50%;background:#26a17b;color:#fff;font-family:Inter,sans-serif;font-weight:700;font-size:10.5px;display:grid;place-items:center}
-.pm-usdt-txt{font-family:Inter,sans-serif;font-size:8.5px;font-weight:700;color:#1f2937}
-.pm-card-top{display:flex;align-items:center;gap:4px;font-family:Inter,sans-serif;font-size:9px;font-weight:700;color:#1a1f71;font-style:italic}
-.pm-mc-dots{display:flex;align-items:center}
-.pm-mc-dots i{width:9px;height:9px;border-radius:50%;background:#eb001b;display:block}
-.pm-mc-dots b{width:9px;height:9px;border-radius:50%;background:#f79e1b;display:block;margin-left:-4px;opacity:.92}
-.pm-pp-p{font-family:Inter,sans-serif;font-size:15px;font-weight:700;font-style:italic;color:#0079c1;line-height:1}
-.pm-pp-txt{font-family:Inter,sans-serif;font-size:8px;font-weight:700;color:#003087}
-.pm-skrill{font-family:Inter,sans-serif;font-size:11px;font-weight:700;color:#862d6f;letter-spacing:-.4px}
+/* رفع القسم الرئيسي للأعلى */
+.hero {text-align:center; padding:22px 5% 6px;}
+.hero .badge {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.32);
+  padding:7px 16px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:700;
+  color:#FFFFFF;
+  line-height:1.4;
+}
+.hero .badge svg {width:15px; height:15px; flex-shrink:0;}
+.hero h1 {font-size:32px; line-height:1.3; margin:10px 0 8px; font-weight:900; color:#FFFFFF;}
+.hero h1 b {color:#FFE89E;}
+.hero p {color:#FFEBF3; max-width:650px; margin:0 auto 12px; line-height:1.75; font-size:14px; padding:0 6px;}
 
-.guide-box{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px 12px;margin-top:10px;font-size:12px;line-height:1.7;color:#78350f}
-.guide-box b{color:#451a03}
+.showcase {position:relative; display:flex; justify-content:center; align-items:flex-end; margin-top:20px; padding-bottom:40px;}
+.laptop {width:68%; max-width:760px; background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 30px 60px rgba(95,15,48,.35); position:relative; z-index:2;}
+.laptop-top {background:#FCE6F0; padding:14px; display:flex; gap:8px; align-items:center;}
+.dot {width:10px; height:10px; border-radius:50%; background:#FF5F57;}
+.dot:nth-child(2){background:#FEBC2E;} .dot:nth-child(3){background:#28C840;}
+.search {
+  background:#fff;
+  flex:1;
+  border-radius:20px;
+  padding:6px 14px;
+  font-size:12px;
+  color:#555;
+  margin-right:10px;
+  direction:ltr;
+  text-align:left;
+  min-height:32px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-weight:600;
+  cursor:text;
+  border:1px solid transparent;
+  transition:border-color 0.2s, box-shadow 0.2s;
+}
+.search svg {width:14px; height:14px; color:#28C840; flex-shrink:0;}
+.search.is-editing {
+  border-color:#C63E76;
+  box-shadow:0 0 0 3px rgba(198,62,118,0.16);
+}
+.search-input {
+  border:none;
+  outline:none;
+  background:transparent;
+  width:100%;
+  font-size:12px;
+  font-weight:600;
+  color:#222;
+  direction:ltr;
+  text-align:left;
+  display:none;
+}
+.cursor-blink {display:inline-block; width:1.5px; height:13px; background:#C63E76; animation:blink 0.75s infinite;}
+@keyframes blink {0%, 49% {opacity:1;} 50%, 100% {opacity:0;}}
 
-/* ملخص الطلب متماسك في كارت أبيض بداخله خلفية رمادي خفيف */
-h2.sec{font-size:15px;font-weight:800;margin:0 0 8px;color:#111827;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.order-row{display:flex;gap:11px;align-items:center;padding:10px;background:#f7f8fa;border:1px solid #eceef2;border-radius:8px 8px 0 0}
-.order-img{width:56px;height:56px;border-radius:7px;object-fit:cover;background:#e5e7eb;flex-shrink:0;display:none;border:1px solid #e5e7eb}
-.order-fallback{width:56px;height:56px;border-radius:7px;background:#111827;color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;flex-shrink:0}
-.order-info{flex:1;min-width:0}
-.order-info h3{font-size:14px;font-weight:800;margin:0 0 3px;color:#111827;line-height:1.3}
-.order-info .price{font-family:Inter,sans-serif;font-size:14.5px;font-weight:700;color:#111827}
-.qty{border:1px solid #e5e7eb;border-radius:6px;padding:4px 8px;font-family:Inter,sans-serif;font-size:12px;font-weight:700;display:flex;gap:5px;align-items:center;background:#ffffff;color:#374151;flex-shrink:0}
-.qty span{font-size:8.5px}
-.total-row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#f1f3f6;border:1px solid #e5e7eb;border-top:0;border-radius:0 0 8px 8px}
-.total-row b{font-size:13.5px;font-weight:800;color:#111827}
-.total-row span{font-family:Inter,sans-serif;font-size:16.5px;font-weight:700;color:#111827}
+.laptop-body {display:flex; padding:24px; gap:20px; color:#222; text-align:right; align-items:center;}
+html[dir="ltr"] .laptop-body {text-align:left;}
+.laptop-body .text {flex:0 0 38%; display:flex; flex-direction:column; justify-content:center;}
+.laptop-body h3 {font-size:24px; line-height:1.4; margin-bottom:0; transition:opacity 0.3s ease;}
+.laptop-body h3 span {color:#C63E76;}
+.laptop-body .img-box {flex:1; height:240px; border-radius:14px; overflow:hidden; flex-shrink:0; position:relative; background:#fdf1f6;}
+.laptop-body .img-box img.naga-slide {width:100%; height:100%; object-fit:cover; display:block; transition:opacity 0.35s ease;}
 
-/* شريط الخطوات مقارب وداخل خلفية رمادي خفيف */
-.steps{display:flex;align-items:flex-start;position:relative;margin:10px 0 0;padding:9px 8px;background:#f7f8fa;border:1px solid #eceef2;border-radius:8px}
-.steps::before{content:"";position:absolute;top:20px;left:42px;right:42px;height:2px;background:#e5e7eb;z-index:0}
-.steps::after{content:"";position:absolute;top:20px;right:42px;height:2px;background:#111827;z-index:0;transition:.35s ease;width:0}
-.steps[data-progress="2"]::after{width:calc(50% - 42px)}
-.steps[data-progress="3"]::after{width:calc(100% - 84px)}
-.step{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;z-index:1}
-.step-circle{width:24px;height:24px;border-radius:50%;background:#ffffff;color:#6b7280;display:grid;place-items:center;font-size:11px;font-weight:700;font-family:Inter,sans-serif;border:1.5px solid #d1d5db}
-.step-label{font-size:10.5px;font-weight:600;color:#6b7280;white-space:nowrap}
-.step.on .step-circle{background:#111827;color:#fff;border-color:#111827}
-.step.on .step-label{color:#111827;font-weight:800}
-.step.done .step-circle{background:#16a34a;color:#fff;border-color:#16a34a}
-.step.done .step-label{color:#16a34a;font-weight:700}
+.phone {width:180px; background:#fff; border-radius:26px; padding:10px; color:#222; position:absolute; left:8%; bottom:0; z-index:3; box-shadow:0 20px 40px rgba(95,15,48,.34); transform:rotate(-3deg);}
+.phone img {width:100%; border-radius:18px; height:130px; object-fit:cover;}
+.phone h4 {font-size:13.5px; margin:8px 0 4px; display:flex; align-items:center; gap:5px;}
+.phone h4 svg {width:15px; height:15px; color:#22C55E; flex-shrink:0;}
+.phone p {font-size:11px; color:#777; line-height:1.5;}
+.phone .row {display:flex; gap:6px; margin-top:8px;}
+.phone .row div {flex:1; background:#FCE6F0; padding:8px 4px; border-radius:12px; text-align:center; font-size:10.5px; font-weight:700; display:flex; flex-direction:column; align-items:center; gap:3px;}
+.phone .row div svg {width:14px; height:14px; color:#C63E76;}
 
-/* صناديق الخطوات: كارت أبيض خارجي وداخله خلفية رمادي خفيف تجمع الحقول */
-.checkout-panel{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(17,24,39,.03)}
-.panel-head{background:#ffffff;border-bottom:1px solid #eceef2;padding:11px 14px;display:flex;justify-content:space-between;align-items:center}
-.panel-head h2{margin:0;font-size:14.5px;font-weight:800;color:#111827}
-.panel-body{padding:12px;background:#ffffff}
-.panel-inner-gray{background:#f7f8fa;border:1px solid #eceef2;border-radius:10px;padding:10px}
+.card-small {position:absolute; right:6%; bottom:20px; background:#fff; color:#222; width:210px; border-radius:16px; padding:14px; z-index:3; box-shadow:0 20px 40px rgba(95,15,48,.3);}
+.card-small .head {display:flex; justify-content:space-between; font-size:12px; font-weight:800;}
+.card-small .bars div {height:8px; background:#eee; border-radius:10px; margin-top:8px; overflow:hidden;}
+.card-small .bars div i {display:block; height:100%; background:#C63E76; width:70%;}
+.card-small .bars div:nth-child(2) i{width:45%; background:#F4A4C5;}
+.card-small .bars div:nth-child(3) i{width:85%;}
+.cards-section {padding:20px 5% 50px; background:#D44B83; transition:background 0.25s ease;}
+.cards-title {font-size:24px; font-weight:900; margin-bottom:18px; text-align:right; margin-top:35px; color:#FFFFFF;}
+html[dir="ltr"] .cards-title {text-align:left;}
+.cards-title span {color:#FFE89E;}
+.cards-title small {color:#FFEBF3; font-size:18px; font-weight:600;}
+.cards-title:first-child{margin-top:0;}
+.cards-scroll {display:flex; gap:16px; overflow-x:auto; padding-bottom:10px; scroll-snap-type:x mandatory;}
+.cards-scroll::-webkit-scrollbar{display:none;}
+.apple-card {min-width:280px; max-width:300px; background:#fff; color:#111; border-radius:22px; padding:20px; scroll-snap-align:start; flex-shrink:0; display:flex; flex-direction:column; cursor:pointer;}
+.apple-card .top {display:flex; justify-content:space-between; align-items:center; min-height:52px;}
+.apple-card .new {color:#B6441C; font-size:11px; font-weight:800;}
+.apple-card .icon {width:52px; height:52px; min-width:52px; min-height:52px; border-radius:14px; background:#F5F5F5; padding:0; object-fit:cover; object-position:center; border:1px solid #eee; display:block; flex-shrink:0;}
+.apple-card h3 {font-size:19px; line-height:1.4; margin:10px 0 12px; font-weight:800;}
+.apple-card img.main {width:100%; height:200px; object-fit:cover; border-radius:16px; margin-bottom:12px; background:#f2f2f2;}
+.apple-card .dots {display:flex; gap:5px; justify-content:center; margin-bottom:12px;}
+.apple-card .dots i {width:9px; height:9px; border-radius:50%; background:#ccc; display:block;}
+.apple-card .dots i:first-child{background:#C63E76;}
+.apple-card p {font-size:12px; color:#555; line-height:1.6;}
+.apple-card .price-row {display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:12px;}
+.apple-card .price {font-size:13px; font-weight:700;}
+.apple-card .buy {background:#0071E3; color:#fff; border:none; padding:7px 16px; border-radius:20px; font-weight:700; cursor:pointer;}
+.apple-card .buy.red{background:#E60023;}
 
-/* الرمادي المحيط في خطوة تعليمات التحويل: أزرق + وردي منقوع في أرجواني */
-#step4 .panel-inner-gray{
-  background:linear-gradient(135deg, rgba(59,130,246,.22) 0%, rgba(124,58,237,.30) 52%, rgba(236,72,153,.24) 100%);
-  border:1px solid rgba(139,92,246,.42);
-  box-shadow:inset 0 0 18px rgba(109,40,217,.12);
+/* الفوتر في نهاية الصفحة */
+footer {
+  background:#8C224E;
+  color:#FFEBF3;
+  padding:42px 5% 24px;
+  border-top:1px solid rgba(255,255,255,0.18);
+  transition:background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.footer-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+  gap:28px;
+  margin-bottom:28px;
+}
+.footer-col h4 {
+  font-size:16px;
+  font-weight:800;
+  color:#FFE89E;
+  margin-bottom:12px;
+}
+.footer-col p, .footer-col li {
+  font-size:13px;
+  line-height:1.8;
+  color:#FFEBF3;
+  list-style:none;
+}
+.footer-col a {
+  color:#FFEBF3;
+  text-decoration:none;
+  transition:color 0.2s;
+}
+.footer-col a:hover {color:#FFE89E;}
+.footer-badges {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px;
+}
+.footer-badge {
+  background:rgba(255,255,255,0.14);
+  border:1px solid rgba(255,255,255,0.24);
+  padding:5px 11px;
+  border-radius:12px;
+  font-size:11.5px;
+  font-weight:700;
+  color:#FFFFFF;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+.footer-badge svg {width:13px; height:13px;}
+.footer-bottom {
+  border-top:1px solid rgba(255,255,255,0.16);
+  padding-top:16px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  font-size:12.5px;
+  color:#FFD6E7;
 }
 
-.panel-orange{background:#ffffff;border-color:#e5e7eb;overflow:hidden}
-.panel-orange .panel-head{background:#ff7a00;border-bottom-color:#f97316}
-.panel-orange .panel-head h2{color:#fff}
-.panel-orange .panel-body{background:#ffffff}
-.panel-orange .panel-inner-gray{background:#fff8f1;border-color:#ffedd5}
-.panel-orange .pay-collapsed{background:#ffffff}
-.panel-orange .primary{background:#a3e635}
-.panel-orange .pay-note{background:#f7f8fa}
+/* زر الواتساب العائم والرسالة */
+.wa-widget {
+  position:fixed;
+  bottom:22px;
+  left:22px;
+  z-index:999;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.wa-btn {
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  background:#25D366;
+  color:#FFFFFF;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 8px 24px rgba(0,0,0,0.28);
+  text-decoration:none;
+  transition:transform 0.2s ease, box-shadow 0.2s ease;
+  flex-shrink:0;
+}
+.wa-btn:hover {
+  transform:scale(1.08);
+  box-shadow:0 12px 28px rgba(37,211,102,0.45);
+}
+.wa-btn svg {width:30px; height:30px;}
+.wa-popup {
+  background:#FFFFFF;
+  color:#222222;
+  padding:10px 14px;
+  border-radius:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.22);
+  font-size:13.5px;
+  font-weight:700;
+  display:none;
+  align-items:center;
+  gap:10px;
+  position:relative;
+  border:1px solid #F2D2E0;
+  animation:waFadeIn 0.35s ease;
+}
+.wa-popup.show {display:flex;}
+.wa-popup-close {
+  background:none;
+  border:none;
+  color:#999;
+  font-size:16px;
+  cursor:pointer;
+  line-height:1;
+  padding:0 2px;
+}
+.wa-popup-close:hover {color:#D44B83;}
+@keyframes waFadeIn {
+  from {opacity:0; transform:translateY(8px) scale(0.95);}
+  to {opacity:1; transform:translateY(0) scale(1);}
+}
 
-.field{border:1px solid #e5e7eb;border-radius:7px;padding:6px 11px;margin-bottom:8px;background:#ffffff;height:44px;display:flex;flex-direction:column;justify-content:center;position:relative}
-.field:last-child{margin-bottom:0}
-.field label{display:block;font-size:10px;color:#6b7280;font-weight:600;margin-bottom:1px;line-height:1}
-.field input{width:100%;border:0;outline:0;font-size:13px;font-weight:500;color:#111827;background:transparent;padding:0;line-height:1.25}
-.field input::placeholder{color:#6b7280;font-weight:400}
-.field:focus-within{border-color:#111827;box-shadow:0 0 0 1px #111827}
-.field.plain{height:44px;justify-content:center}
-.field.field-sm{height:43px;padding:5px 11px;margin-bottom:8px;border-radius:7px}
-.field.field-sm label{font-size:10px;margin-bottom:1px}
-.field.field-sm input{font-size:12.5px}
-.field.plain.field-sm input::placeholder{font-size:12px}
-.field-lock::after{content:"🔒";position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:12px;opacity:.7;pointer-events:none}
-.field-help::after{content:"?";position:absolute;left:11px;top:50%;transform:translateY(-50%);width:17px;height:17px;border-radius:50%;background:#6b7280;color:#fff;font-family:Inter,sans-serif;font-size:10.5px;font-weight:700;display:grid;place-items:center;pointer-events:none}
+/* الوضع الليلي */
+body.dark-mode {background:#160B11; color:#F8EEF3;}
+body.dark-mode .cards-section {background:#160B11;}
+body.dark-mode header {background:#FFFFFF; color:#7D2248; border-bottom-color:#F2D2E0; box-shadow:0 4px 16px rgba(0,0,0,0.2);}
+body.dark-mode .logo {color:#7D2248;}
+body.dark-mode nav a {color:#6E1D3F;}
+body.dark-mode .btn-top {background:#FFF0F6; color:#7D2248; border-color:#F2C2D6;}
+body.dark-mode .apple-card {background:#22121A; color:#F8EEF3; border:1px solid #381D2B;}
+body.dark-mode .apple-card p {color:#D4BAC6;}
+body.dark-mode .apple-card .icon {background:#2D1823; border-color:#432333;}
+body.dark-mode .laptop,
+body.dark-mode .phone,
+body.dark-mode .card-small {background:#22121A; color:#F8EEF3; border:1px solid #381D2B;}
+body.dark-mode .laptop-top {background:#2D1722;}
+body.dark-mode .search {background:#190D13; color:#F8EEF3;}
+body.dark-mode .search-input {color:#F8EEF3;}
+body.dark-mode .phone p {color:#C7A9B8;}
+body.dark-mode .phone .row div {background:#2E1723; color:#F8EEF3;}
+body.dark-mode footer {background:#1D0F16; color:#E5C8D6; border-top-color:#381D2B;}
+body.dark-mode .footer-col p,
+body.dark-mode .footer-col li,
+body.dark-mode .footer-col a {color:#E5C8D6;}
+body.dark-mode .footer-badge {background:#2C1621; border-color:#472436; color:#F8EEF3;}
+body.dark-mode .footer-bottom {border-top-color:#381D2B; color:#C5A5B5;}
+body.dark-mode .wa-popup {background:#22121A; color:#F8EEF3; border-color:#381D2B;}
 
-.continue-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px}
-.continue-row a{font-size:12px;color:#374151;text-decoration:none!important;font-weight:700}
-.continue-row a:hover{color:#111827}
-.continue-row button{border:0;border-radius:999px;background:#a3e635;color:#111827;padding:9px 18px;font-size:12.5px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.06);transition:all .2s ease}
-.continue-row button:hover{background:#84cc16}
-.continue-row button:disabled{background:#e5e7eb;color:#9ca3af;box-shadow:none;cursor:not-allowed}
-.continue-row .btn-sm{padding:9px 16px;font-size:12.5px;border-radius:999px}
-
-.hint{font-size:11.5px;color:#4b5563;text-align:center;line-height:1.65}
-.timer{text-align:center;background:#ffffff;border:1px solid #e5e7eb;border-radius:7px;padding:7px;font-weight:700;font-size:12px;color:#111827;margin-bottom:8px}
-
-.pay-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0}
-.pay-head h2{font-size:14.5px;font-weight:800;margin:0;color:#111827}
-.pay-close{width:25px;height:25px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:11.5px;display:grid;place-items:center;flex-shrink:0}
-.pay-close:hover{background:rgba(255,255,255,.3)}
-
-.pay-methods{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
-.pay-method{width:100%;border:1px solid #e5e7eb;background:#ffffff;border-radius:8px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:right;transition:all .15s ease}
-.pay-method:hover{border-color:#d1d5db;background:#fcfcfd}
-.pay-method.active{border-color:#111827;background:#ffffff;box-shadow:0 0 0 1px #111827}
-.pay-method.xgpay.active{border-color:#6d28d9;background:#f5f3ff;box-shadow:0 0 0 1px #6d28d9}
-.pm-left{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
-.pm-icon{width:42px;height:28px;border-radius:6px;border:1px solid #eceef2;background:#f7f8fa;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;position:relative;padding:0}
-.pm-icon img{width:100%;height:100%;object-fit:cover;padding:0;display:block;background:#fff}
-.pm-icon-fallback{font-family:Inter,sans-serif;font-weight:700;font-size:9.5px;display:flex;align-items:center;justify-content:center;width:100%;height:100%}
-.pm-art-xg{background:linear-gradient(135deg,#111827,#6d28d9);color:#fbbf24;font-size:9.5px;letter-spacing:.3px}
-.pm-meta{min-width:0}
-.pay-method b{font-size:12.5px;font-weight:800;color:#111827;display:block;line-height:1.2}
-.pay-method small{display:block;font-size:10.5px;color:#6b7280;margin-top:1.5px;line-height:1.2}
-.pay-method .pm-radio{width:16px;height:16px;border-radius:50%;border:1.5px solid #9ca3af;display:grid;place-items:center;flex-shrink:0;background:#fff}
-.pay-method.active .pm-radio{border-color:#111827}
-.pay-method.active .pm-radio i{width:7px;height:7px;border-radius:50%;background:#111827;display:block}
-.pay-method.xgpay.active .pm-radio{border-color:#6d28d9}
-.pay-method.xgpay.active .pm-radio i{background:#6d28d9}
-
-.pay-collapsed{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#ffffff;border:1px solid #e5e7eb;border-radius:8px;padding:8px 10px;margin-bottom:10px}
-.pay-collapsed-left{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
-.pay-collapsed b{font-size:12.5px;font-weight:800;color:#111827}
-.pay-collapsed small{display:block;font-size:10.5px;color:#6b7280}
-.pay-collapsed button{border:1px solid #e5e7eb;background:#f7f8fa;color:#111827;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;flex-shrink:0}
-
-.pay-form-box{border:1px solid #e5e7eb;border-radius:8px;padding:10px;background:#ffffff;margin-bottom:10px}
-.pay-form-box h4{font-size:13px;font-weight:800;margin:0 0 6px;color:#111827}
-.copy-box{background:#f7f8fa;border:1px dashed #cbd5e1;border-radius:7px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
-.copy-box b{font-family:Inter,sans-serif;letter-spacing:1px;font-size:14px;color:#111827}
-.copy-btn{border:0;background:#111827;color:#fff;border-radius:6px;padding:6px 11px;font-size:11.5px;font-weight:700;flex-shrink:0}
-.copy-btn.copied{background:#16a34a!important}
-.file-box{border:1px dashed #cbd5e1;background:#f7f8fa;border-radius:7px;padding:11px;text-align:center;font-size:11.5px;color:#4b5563;margin-bottom:8px;cursor:pointer}
-.file-box input{display:none}
-.file-name{font-size:11.5px;color:#16a34a;font-weight:700;margin-top:4px}
-
-.primary{width:100%;border:0;border-radius:999px;background:#a3e635;color:#111827;height:44px;font-size:13.5px;font-weight:800;margin-top:6px;box-shadow:0 2px 6px rgba(0,0,0,.06);transition:all .2s ease}
-.primary:hover:not(:disabled){background:#84cc16}
-.primary:disabled{background:#e5e7eb;color:#9ca3af;box-shadow:none;cursor:not-allowed}
-.secondary{width:100%;border:1px solid #e5e7eb;background:#ffffff;color:#111827;border-radius:999px;height:38px;font-weight:700;font-size:12px;margin-top:6px}
-.secondary:hover{background:#f7f8fa}
-.secondary.copied{background:#dcfce7!important;border-color:#86efac!important;color:#166534!important}
-
-.msg{text-align:center;font-weight:700;font-size:12px;min-height:18px;margin-top:10px}
-.pay-note{font-size:11px;color:#4b5563;background:#f7f8fa;border:1px solid #eceef2;padding:8px 10px;border-radius:7px;line-height:1.6;margin-top:8px}
-.benefits{display:flex;justify-content:space-between;background:#f7f8fa;border:1px solid #eceef2;border-radius:8px;margin-top:14px;padding:10px 12px;font-size:11px;font-weight:700;color:#374151;text-align:center}
-.back-link{display:block;text-align:center;margin-top:12px;color:#374151;font-weight:700;font-size:12px;text-decoration:none!important}
-.back-link:hover{color:#111827}
-
-@keyframes spin{to{transform:rotate(360deg)}}
-.spin{font-size:34px;display:inline-block;animation:spin 1s linear infinite}
-.pay-card{background:#ffffff;border-radius:8px;padding:12px;text-align:center;line-height:1.8;border:1px solid #e5e7eb}
-.xg-card-preview{background:linear-gradient(135deg,#111827,#4c1d95 60%,#b45309);color:#fff;border-radius:9px;padding:11px;margin-bottom:8px}
-.xg-card-preview .xg-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700}
-.xg-card-preview .xg-num{font-family:Inter,sans-serif;font-size:15.5px;letter-spacing:2px;font-weight:700;margin:8px 0 4px;direction:ltr;text-align:left}
-.xg-card-preview .xg-bot{display:flex;justify-content:space-between;font-size:10px;opacity:.9}
-.success-card{background:#f7f8fa;border-radius:9px;padding:18px 14px;text-align:center;border:1px solid #eceef2}
-.success-check{width:48px;height:48px;border-radius:50%;background:#16a34a;color:#fff;display:grid;place-items:center;font-size:24px;margin:0 auto 8px}
-.success-card h2{font-size:16px;font-weight:800;margin:4px 0}
-.success-card p.sub{font-size:12px;color:#6b7280;margin:0 0 12px}
-.success-rows{background:#ffffff;border:1px solid #e5e7eb;border-radius:8px;padding:6px 10px;text-align:right}
-.success-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #e5e7eb;font-size:12.5px}
-.success-row:last-child{border-bottom:0}
-.success-row span{color:#6b7280}
-.success-row b{font-weight:700}
-.whats-box{margin-top:10px;background:#dcfce7;border:1px solid #86efac;color:#166534;border-radius:8px;padding:9px 11px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px}
-.whats-box svg{width:18px;height:18px;flex-shrink:0}
+@media(max-width:768px){
+  header {padding:9px 3.5%; gap:6px;}
+  .logo {font-size:15px; gap:2px;}
+  .logo-mark {font-size:9px; transform:translateY(-5px);}
+  .header-actions {gap:5px;}
+  .btn-top {height:27px; padding:0 7px; font-size:10px; gap:3px;}
+  .btn-top svg {width:12px; height:12px;}
+  .cart-icon {width:27px; height:27px;}
+  .cart-icon svg {width:13px; height:13px;}
+  nav {display:none !important;}
+  .hero {padding:18px 5% 6px;}
+  .hero .badge {font-size:12px; padding:6px 14px;}
+  .hero h1 {font-size:24px; line-height:1.38; margin:10px 0 8px;}
+  .hero p {font-size:12.5px; line-height:1.7; margin-bottom:10px; max-width:96%;}
+  .showcase {margin-top:14px;}
+  .laptop{width:92%;}
+  .phone{display:none;}
+  .card-small{display:none;}
+  .apple-card{min-width:250px;}
+  .laptop-body{flex-direction:column; padding:16px; gap:12px;}
+  .laptop-body .text{flex:none; width:100%;}
+  .laptop-body .img-box{width:100%; flex:none; height:230px;}
+  .wa-widget {bottom:16px; left:16px;}
+  .wa-btn {width:52px; height:52px;}
+  .wa-btn svg {width:26px; height:26px;}
+}
 </style>
 </head>
-<body>
-<div class="bg-decor" aria-hidden="true"></div>
-<div class="fixed-watermark" aria-hidden="true">Xgatepay.com</div>
-
-<div class="page">
-  <!-- كارت علوي أبيض يضم الهيدر + وسائل الدفع السريعة داخل خلفية رمادي خفيف -->
-  <div class="group-card">
-    <header class="top-intro-header">
-      <div class="brand-lockup">
-        <span class="logo-text">XGP</span>
-        <small>Xgatepay.com</small>
-      </div>
-      <div class="head-icons">
-        <div class="bag"><svg viewBox="0 0 24 24"><path d="M18 6h-2c0-2.2-1.8-4-4-4S8 3.8 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM10 6c0-1.1.9-2 2-2s2 .9 2 2v2h-4V6zm10 14H4V8h16v12z"/></svg><i>1</i></div>
-        <div class="menu" id="menuBtn" onclick="toggleMenu(event)" title="القائمة"><i></i><i></i><i></i></div>
-      </div>
-      <div class="nav-dropdown hidden" id="navDropdown">
-        <button class="nav-item" type="button" onclick="openSupport()"><span>تواصل مع دعم فنى</span><svg viewBox="0 0 24 24" fill="#0a1f44"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM8 11H6V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z"/></svg></button>
-        <button class="nav-item" type="button" onclick="toggleGuide()"><span>الإرشادات</span><svg viewBox="0 0 24 24" fill="#0a1f44"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-2 14H7v-2h3v2zm8-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></button>
-        <button class="nav-item danger" type="button" onclick="goBackShop()"><span>الرجوع</span><svg viewBox="0 0 24 24" fill="#d84a2a"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
-      </div>
-    </header>
-
-    <div class="soft-zone">
-      <p class="exp-title">EXPRESS CHECKOUT</p>
-      <div class="exp-row">
-        <button class="exp shop" type="button">shop<em>Pay</em></button>
-        <button class="exp paypal" type="button">PayPal</button>
-        <button class="exp gpay" type="button"><i>G</i> <b>Pay</b></button>
-      </div>
-      <div class="or-row">OR</div>
-      <div class="brands">
-        <span class="brand-ic">Klarna.</span><span class="brand-ic" style="color:#5a31f4">affirm</span><span class="brand-ic visa">VISA</span><span class="brand-ic mc"><i></i><b></b></span><span class="brand-ic amex">AMEX</span><span class="brand-ic discover">DISCOVER</span><span class="brand-ic">JCB</span>
-      </div>
-      <div class="exp-img-row">
-        <button class="exp-img-btn" type="button"><img src="Ple.jpg" alt="Apple Pay"></button>
-        <button class="exp-img-btn" type="button"><img src="Insta.jpg" alt="Bank Misr"></button>
-        <button class="exp-img-btn" type="button"><img src="Bann.jpg" alt="InstaPay"></button>
-      </div>
-      <div class="pay-strip-wrap">
-        <div class="pay-strip">
-          <div class="pm-item"><img class="pm-vf-img" src="vodass.jpg" alt="Vodafone Cash"><div class="pm-vf-txt">vodafone<br>cash</div></div>
-          <div class="pm-item"><div class="pm-usdt-ic">₮</div><div class="pm-usdt-txt">USDT</div></div>
-          <div class="pm-item"><div class="pm-card-top">VISA</div><div class="pm-mc-dots"><i></i><b></b></div></div>
-          <div class="pm-item"><div class="pm-pp-p">P</div><div class="pm-pp-txt">PayPal</div></div>
-          <div class="pm-item"><div class="pm-skrill">Skrill</div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="guide-box hidden" id="guideBox">
-      <div><b>1. البيانات والتحقق:</b> اكتب اسمك ثم أكد رقمك بكود التحقق المرسل.</div>
-      <div><b>2. التحويل:</b> حوّل القيمة المطلوبة ثم اكتب رقم المحول منه بدقة.</div>
-      <div><b>3. التفعيل:</b> انتظر تأكيد الطلب ليتم تفعيل خدمتك.</div>
-    </div>
+<body class="dark-mode">
+<header>
+  <div class="logo"><span class="logo-mark">XG</span> XGatePay</div>
+  <nav>
+    <a href="#" data-i18n="nav_home">الرئيسية</a>
+    <a href="fol2.html?category=ادوات AI" data-i18n="nav_services">خدماتنا</a>
+    <a href="fol2.html?category=قنوات" data-i18n="nav_methods">طرق الدفع</a>
+    <a href="fol2.html?category=العاب" data-i18n="nav_prices">الأسعار</a>
+    <a href="#" data-i18n="nav_contact">تواصل معنا</a>
+  </nav>
+  <div class="header-actions">
+    <button class="btn-top" id="themeToggle" type="button" onclick="toggleDarkMode()">
+      <span id="themeIcon" style="display:inline-flex;align-items:center;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </span>
+      <span id="themeLabel">وضع نهاري</span>
+    </button>
+    <button class="btn-top lang-btn" id="langToggle" type="button" onclick="toggleLanguage()" title="Change Language">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="2" y1="12" x2="22" y2="12"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+      <span class="lang-code" id="langLabel">AR</span>
+    </button>
+    <span class="cart-icon" aria-label="السلة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    </span>
   </div>
+</header>
 
-  <!-- كارت أبيض يجمع ملخص الطلب + الخطوات معاً -->
-  <div class="group-card">
-    <h2 class="sec">ملخص الطلب</h2>
-    <div class="order-row">
-      <div class="order-fallback" id="fallback">E</div>
-      <img class="order-img" id="pImg" alt="product">
-      <div class="order-info">
-        <h3 id="title">...</h3>
-        <div class="price" id="priceUsdTop">$0.00</div>
-        <div style="font-size:11.5px;color:#6b7280;margin-top:2px;font-weight:600" id="duration">شهري</div>
-      </div>
-      <div class="qty">1 <span>▼</span></div>
-    </div>
-    <div class="total-row"><b>الإجمالي</b><span id="priceTotal">$0.00</span></div>
-
-    <div class="steps" id="stepsBar" data-progress="1">
-      <div class="step on" id="st1"><span class="step-circle">1</span><span class="step-label">بياناتك</span></div>
-      <div class="step" id="st2"><span class="step-circle">2</span><span class="step-label">الكود</span></div>
-      <div class="step" id="st3"><span class="step-circle">3</span><span class="step-label">الدفع</span></div>
-    </div>
+<section class="hero">
+  <div class="badge">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <span data-i18n="badge">بوابة دفع رقمية آمنة وموثوقة</span>
   </div>
+  <h1 data-i18n="hero_title">معك في <b>أي مكان</b></h1>
+  <p data-i18n="hero_desc">ادفع، اشحن، واشتري كل خدماتك أونلاين في ثواني، بفودافون كاش، بدون فيزا.</p>
+</section>
 
-  <!-- الخطوة 1: كارت أبيض بداخله خلفية رمادي خفيف تجمع الحقول -->
-  <div id="step1" class="checkout-panel">
-    <div class="panel-head">
-      <h2>بيانات التواصل</h2>
-      <span style="font-size:11px;color:#6b7280;font-weight:700">الخطوة 1 من 3</span>
-    </div>
-    <div class="panel-body">
-      <div class="panel-inner-gray">
-        <div class="field plain field-sm"><input id="name" placeholder="الاسم بالكامل"></div>
-        <div class="field plain field-sm"><input id="email" placeholder="البريد الإلكتروني (Email)"></div>
-        <div class="field field-sm"><label>الدولة / المنطقة</label><input value="Egypt - مصر" readonly></div>
-        <div class="continue-row">
-          <a href="fol2.html">‹ العودة للمنتجات</a>
-          <button class="btn-sm" id="btnContinue" onclick="goToVerify()" disabled>متابعة للتحقق</button>
-        </div>
+<section class="showcase">
+  <div class="laptop">
+    <div class="laptop-top">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <div class="search" id="searchBox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span id="typedUrl"></span>
+        <span class="cursor-blink" id="typedCursor"></span>
+        <input type="text" id="realSearchInput" class="search-input" placeholder="ابحث عن أي خدمة أو موقع...">
       </div>
-      <p class="hint" style="margin-top:10px;margin-bottom:0">بالضغط على متابعة، هنطلب منك رقمك عشان نبعتلك كود تأكيد على واتساب.</p>
     </div>
-  </div>
-
-  <!-- الخطوة 2 -->
-  <div id="step2" class="checkout-panel hidden">
-    <div class="panel-head">
-      <h2>التحقق عبر واتساب</h2>
-      <span style="font-size:11px;color:#6b7280;font-weight:700">الخطوة 2 من 3</span>
-    </div>
-    <div class="panel-body">
-      <div class="panel-inner-gray">
-        <div id="enterInfo">
-          <div class="field plain field-lock"><input id="phone" placeholder=" ادخل رقم الواتس الخاص بك " inputmode="numeric"></div>
-          <button class="primary" id="btn1" onclick="requestCode()" disabled>ارسال كود واتس </button>
-        </div>
-        <div id="enterCode" class="hidden">
-          <p class="hint">بعتنا كود على واتساب للرقم <b id="showPhone"></b><br>تأكيد طلب كود التأكيد</p>
-          <div class="timer">الوقت المتبقي: <span id="timerText">05:00</span></div>
-          <div class="field field-help"><label>كود التأكيد</label><input id="code" placeholder="****" maxlength="4" inputmode="numeric" style="letter-spacing:10px;text-align:center"></div>
-          <button class="primary" id="btn2" onclick="verifyCode()" disabled>تأكيد الطلب</button>
-          <button class="secondary" id="btnResend" onclick="resendCode()">لم يصلني كود</button>
-          <p class="hint" id="attemptsInfo"></p>
-          <div id="spamToast" class="hint hidden" style="color:#9a5b00">تمهل قليلا، بتبعت أوامر متكررة</div>
-        </div>
+    <div class="laptop-body">
+      <div class="text">
+        <h3 id="nagaTitle">ادفع في ثواني<br><span>من غير فيزا ولا بنك</span></h3>
+      </div>
+      <div class="img-box">
+        <img id="nagaSlider" class="naga-slide" src="cho.jpg" alt="">
       </div>
     </div>
   </div>
-
-  <!-- الخطوة 3 -->
-  <div id="step3" class="checkout-panel panel-orange hidden">
-    <div class="panel-head">
-      <div class="pay-head" style="flex:1">
-        <h2>طريقة الدفع</h2>
-        <button type="button" class="pay-close" id="payCloseBtn" onclick="closePayMethods()" title="اغلاق القايمة">✕</button>
+  <div class="phone">
+    <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400" alt="">
+    <h4>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <span data-i18n="phone_paid">تم الدفع بنجاح</span>
+    </h4>
+    <p data-i18n="phone_sub">XGatePay - عملية دفع آمنة 100%</p>
+    <div class="row">
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span data-i18n="phone_fast">فوري تأكيد</span>
       </div>
-    </div>
-    <div class="panel-body">
-      <div class="panel-inner-gray">
-        <div class="pay-collapsed hidden" id="payCollapsed">
-          <span class="pay-collapsed-left">
-            <span class="pm-icon" id="collapsedMethodIcon"><img src="vodass.jpg" alt=""></span>
-            <span><b id="collapsedMethodName">فودافون كاش</b><small id="collapsedMethodDesc">حول على محفظة فودافون كاش</small></span>
-          </span>
-          <button type="button" onclick="expandPayMethods()">تغيير الطريقة</button>
-        </div>
-        <div class="pay-methods" id="payMethods">
-          <button type="button" class="pay-method active" data-method="vodafone" onclick="selectPayMethod('vodafone')">
-            <span class="pm-left">
-              <span class="pm-icon"><img src="vodass.jpg" alt="فودافون كاش"></span>
-              <span class="pm-meta"><b>فودافون كاش</b><small>حول على محفظة فودافون كاش</small></span>
-            </span>
-            <span class="pm-radio"><i></i></span>
-          </button>
-          <button type="button" class="pay-method" data-method="instapay" onclick="selectPayMethod('instapay')">
-            <span class="pm-left">
-              <span class="pm-icon"><img src="Insta.jpg" alt="انستاباي"></span>
-              <span class="pm-meta"><b>انستاباي InstaPay</b><small>تحويل لحظي من أي بنك</small></span>
-            </span>
-            <span class="pm-radio"><i></i></span>
-          </button>
-          <button type="button" class="pay-method xgpay" data-method="xgpay" onclick="selectPayMethod('xgpay')">
-            <span class="pm-left">
-              <span class="pm-icon pm-art-xg"><span class="pm-icon-fallback">XG</span></span>
-              <span class="pm-meta"><b>Xgpay</b><small>بطاقة افتراضية لجميع الخدمات</small></span>
-            </span>
-            <span class="pm-radio"><i></i></span>
-          </button>
-          <button type="button" class="pay-method" data-method="fawry" onclick="selectPayMethod('fawry')">
-            <span class="pm-left">
-              <span class="pm-icon"><img src="farrr.jpg" alt="فوري"></span>
-              <span class="pm-meta"><b>فوري</b><small>ادفع وارفع سكرين شوت التحويل</small></span>
-            </span>
-            <span class="pm-radio"><i></i></span>
-          </button>
-          <button type="button" class="pay-method" data-method="usdt" onclick="selectPayMethod('usdt')">
-            <span class="pm-left">
-              <span class="pm-icon"><span class="pm-usdt-ic">₮</span></span>
-              <span class="pm-meta"><b>USDT</b><small>تحويل عملات رقمية</small></span>
-            </span>
-            <span class="pm-radio"><i></i></span>
-          </button>
-          <button type="button" class="pay-method" data-method="paypal" onclick="selectPayMethod('paypal')">
-            <span class="pm-left">
-              <span class="pm-icon"><span class="pm-pp-p">P</span></span>
-              <span class="pm-meta"><b>PayPal</b><small>ادفع بحساب باي بال</small></span>
-            </span>
-            <span class="pm-radio"><i></i></span>
-          </button>
-          <button type="button" class="pay-method" data-method="visa" onclick="selectPayMethod('visa')">
-            <span class="pm-left">
-              <span class="pm-icon"><span style="display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1"><span class="pm-card-top">VISA</span><span class="pm-mc-dots"><i></i><b></b></span></span></span>
-              <span class="pm-meta"><b>Visa / MasterCard</b><small>ادفع بالفيزا بأمان</small></span>
-            </span>
-            <span class="pm-radio"><i></i></span>
-          </button>
-        </div>
-        <div id="payFormArea"></div>
-        <button class="primary" id="btnPay" onclick="submitPayMethod()">Pay Now</button>
-      </div>
-      <div class="pay-note">هتظهرلك تعليمات الدفع بعد كده، ادفع وبعدين اكتب رقم المحول منه.</div>
-    </div>
-  </div>
-
-  <!-- الخطوة 4 -->
-  <div id="step4" class="checkout-panel hidden">
-    <div class="panel-head">
-      <h2>تعليمات التحويل</h2>
-      <span style="font-size:11px;color:#6b7280;font-weight:700">تأكيد الدفع</span>
-    </div>
-    <div class="panel-body">
-      <div class="panel-inner-gray">
-        <div class="pay-card">
-          <div style="font-size:12.5px;color:#6b7280">الخدمة: <b id="payServiceName" style="color:#111827"></b></div>
-          <div style="font-size:15px;font-weight:800">ادفع القيمة: <span id="payAmount" style="color:#111827"></span></div>
-          <div style="font-size:12.5px;color:#6b7280">على الحساب التالي:</div>
-          <div style="font-size:20px;font-weight:800;letter-spacing:1px;color:#111827" id="myCashNumber">01064702260</div>
-          <button class="secondary" type="button" onclick="copyText(document.getElementById('myCashNumber').textContent.trim(), this)">نسخ الرقم</button>
-          <div style="font-size:11.5px;color:#6b7280;margin-top:6px">معاك 60 دقيقة لإتمام التحويل</div>
-        </div>
-        <div class="field plain field-lock" style="margin-top:10px"><input id="senderPhone" placeholder="رقم المحول منه - 01xxxxxxxxx" inputmode="numeric"></div>
-        <button class="primary" id="btnConfirmManual" onclick="confirmManualPayment()" disabled>تأكيد الدفع</button>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span data-i18n="phone_safe">آمن 100%</span>
       </div>
     </div>
   </div>
+  <div class="card-small">
+    <div class="head"><span data-i18n="week_tx">عملياتك هذا الأسبوع</span><span>85%</span></div>
+    <div class="bars"><div><i></i></div><div><i></i></div><div><i></i></div></div>
+    <p style="font-size:11px; color:#888; margin-top:10px;" data-i18n="week_sub">دفعك أسرع وأسهل مع XGatePay</p>
+  </div>
+</section>
 
-  <!-- الخطوة 5 -->
-  <div id="step5" class="checkout-panel hidden" style="text-align:center">
-    <div class="panel-body">
-      <div class="panel-inner-gray">
-        <div id="waitingBox">
-          <div class="spin">🌀</div>
-          <h3 style="font-weight:800;margin:6px 0 4px">جاري تنفيذ طلبك...</h3>
-          <p class="hint">بنتأكد من التحويل، انتظر دقيقتين، متقفش الصفحة</p>
-        </div>
-        <div id="finalResult" style="margin-top:10px"></div>
+<section class="cards-section">
+
+<div class="cards-title"><span>AI Tools.</span> <small data-i18n="sec_ai">All your AI tools in one place.</small></div>
+<div class="cards-scroll" data-route="fol2.html?category=ادوات AI">
+<div class="apple-card"><div class="top"><div class="new" style="color:#E60023;">VODAFONE CASH</div><img class="icon" src="https://cdn.simpleicons.org/vodafone/E60000"></div><h3>جديد جميع الخدمات<br>من فودافون كاش</h3><img class="main" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>ادفع بفودافون كاش من غير فيزا.</p><div class="price-row"><span class="price">ابدأ من 50 ج</span><button class="buy red">ادفع الآن</button></div></div>
+<div class="apple-card"><div class="top"><div class="new">BEST SELLER</div><img class="icon" src="cho.jpg"></div><h3>ChatGPT<br>Plus - GPT-5</h3><img class="main" src="cho.jpg"><div class="dots"><i></i><i></i><i></i><i></i></div><p>أسرع رد، صور، كود، وتحليل ملفات، مع GPT-5.</p><div class="price-row"><span class="price">من 450 ج / شهر</span><button class="buy">اشترك الآن</button></div></div>
+<div class="apple-card"><div class="top"><div class="new">NEW</div><img class="icon" src="https://cdn.simpleicons.org/claude/D97757"></div><h3>Claude<br>Claude Pro</h3><img class="main" src="cla.jpg"><div class="dots"><i></i><i></i><i></i><i></i></div><p>أفضل واحد في الكتابة والكود الطويل.</p><div class="price-row"><span class="price">من 400 جنيه / شهر</span><button class="buy">اشترك الآن</button></div></div>
+<div class="apple-card"><div class="top"><div class="new">VIDEO AI</div><img class="icon" src="https://cdn.simpleicons.org/youtube/FF0000"></div><h3>Flow<br>Google Flow - Veo 3</h3><img class="main" src="non.jpg"><div class="dots"><i></i><i></i><i></i><i></i></div><p>فيديوهات سينمائية بـ Veo 3 بجودة 4K.</p><div class="price-row"><span class="price">من 500 جنيه / شهر</span><button class="buy">اشترك الآن</button></div></div>
+<div class="apple-card"><div class="top"><div class="new">TRENDING</div><img class="icon" src="https://cdn.simpleicons.org/tiktok/000000"></div><h3>Higgsfield<br>Higgsfield AI</h3><img class="main" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>ترند التيك توك، فيديوهات احترافية.</p><div class="price-row"><span class="price">من 300 ج / شهر</span><button class="buy">اشترك الآن</button></div></div>
+<div class="apple-card"><div class="top"><div class="new">AVATAR</div><img class="icon" src="Hey.jpg"></div><h3>HeyGen<br>HeyGen Avatar</h3><img class="main" src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>فيديو بأفاتار بيتكلم زيك.</p><div class="price-row"><span class="price">من 380 ج / شهر</span><button class="buy">اشترك الآن</button></div></div>
+<div class="apple-card"><div class="top"><div class="new">PRO</div><img class="icon" src="Ado.jpg"></div><h3>Adobe<br>Creative Cloud</h3><img class="main" src="Ado.jpg"><div class="dots"><i></i><i></i><i></i><i></i></div><p>كل برامج أدوبي في حساب واحد.</p><div class="price-row"><span class="price">من 550 ج / شهر</span><button class="buy">اشترك الآن</button></div></div>
+</div>
+
+<div class="cards-title"><span>Pro Tools.</span> <small data-i18n="sec_pro">For creators & traders.</small></div>
+<div class="cards-scroll" data-route="fol2.html?category=ادوات AI">
+<div class="apple-card"><div class="top"><div class="new">FOR CODERS</div><img class="icon" src="https://cdn.simpleicons.org/cursor/000000"></div><h3>Cursor<br>Cursor Pro</h3><img class="main" src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>محرر كود بالذكاء الاصطناعي.</p><div class="price-row"><span class="price">من 400 ج / شهر</span><button class="buy">اشترك الآن</button></div></div>
+<div class="apple-card"><div class="top"><div class="new">BEST FOR ART</div><img class="icon" src="mmm.jpg"></div><h3>Midjourney<br>Midjourney Pro</h3><img class="main" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>أقوى أداة رسم بالذكاء الاصطناعي.</p><div class="price-row"><span class="price">من 480 ج / شهر</span><button class="buy">اشترك الآن</button></div></div>
+<div class="apple-card"><div class="top"><div class="new">PROXIMITY</div><img class="icon" src="xxx.jpg"></div><h3>Proximity<br>Proximity</h3><img class="main" src="xxx.jpg"><div class="dots"><i></i><i></i><i></i><i></i></div><p>اشتراك Proximity المميز.</p><div class="price-row"><span class="price">من 250 ج / شهر</span><button class="buy">اشترك الآن</button></div></div>
+<div class="apple-card"><div class="top"><div class="new">FOR TRADERS</div><img class="icon" src="https://cdn.simpleicons.org/tradingview/2962FF"></div><h3>TradingView<br>TradingView Pro</h3><img class="main" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>شارتات احترافية.</p><div class="price-row"><span class="price">من 320 ج / شهر</span><button class="buy">اشترك الآن</button></div></div>
+<div class="apple-card"><div class="top"><div class="new">NEW</div><img class="icon" src="https://cdn.simpleicons.org/google/4285F4"></div><h3>Google AI<br>Gemini Pro</h3><img class="main" src="https://images.unsplash.com/photo-1573804633927-bfcbcd909acd?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>اشتراك Gemini Advanced، بحث ذكي، كتابة، وتلخيص.</p><div class="price-row"><span class="price">من 350 ج / شهر</span><button class="buy">اشترك الآن</button></div></div>
+</div>
+
+<div class="cards-title"><span>Games.</span> <small data-i18n="sec_games">Top up your game.</small></div>
+<div class="cards-scroll" data-route="fol2.html?category=العاب">
+<div class="apple-card"><div class="top"><div class="new">TOP SELLER</div><img class="icon" src="https://cdn.simpleicons.org/pubg/FFB900"></div><h3>PUBG Mobile<br>شحن شدات</h3><img class="main" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>اشحن شدات PUBG.</p><div class="price-row"><span class="price">من 45 ج</span><button class="buy">اشحن</button></div></div>
+<div class="apple-card"><div class="top"><div class="new">CLASSIC</div><img class="icon" src="crossfire.jpg"></div><h3>CrossFire<br>CrossFire</h3><img class="main" src="crossfire.jpg"><div class="dots"><i></i><i></i><i></i><i></i></div><p>اشحن ZP كروس فاير.</p><div class="price-row"><span class="price">من 35 ج</span><button class="buy">اشحن</button></div></div>
+<div class="apple-card"><div class="top"><div class="new">TRENDING</div><img class="icon" src="freefire.jpg"></div><h3>Free Fire<br>شحن جواهر</h3><img class="main" src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>اشحن جواهر Free Fire.</p><div class="price-row"><span class="price">من 30 ج</span><button class="buy">اشحن</button></div></div>
+<div class="apple-card"><div class="top"><div class="new">NEW</div><img class="icon" src="https://cdn.simpleicons.org/epicgames/2A2A2A"></div><h3>Fortnite<br>شحن V-Bucks</h3><img class="main" src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>اشحن V-Bucks.</p><div class="price-row"><span class="price">من 80 ج</span><button class="buy">اشحن</button></div></div>
+</div>
+
+<div class="cards-title"><span>Ways to save.</span> <small data-i18n="sec_save">Right here at XGatePay.</small></div>
+<div class="cards-scroll" data-route="fol2.html?category=قنوات">
+<div class="apple-card"><div class="top"><div class="new">STUDENT OFFER</div></div><h3>خصم للطلبة<br>خصم 40% على أول دفع</h3><img class="main" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>بكارنيه الجامعة، أول دفع ليك بـ 150 ج بدل 250 ج.</p><div class="price-row"><span class="price">150 ج بدل 250 ج</span><button class="buy">اشترك الآن</button></div></div>
+<div class="apple-card"><div class="top"><div class="new">FAMILY</div></div><h3>باقة العائلة<br>لـ 3 أفراد</h3><img class="main" src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>ادفع لكل أفراد الأسرة من حساب واحد.</p><div class="price-row"><span class="price">احجز من 1500 ريال</span><button class="buy">احجز الآن</button></div></div>
+</div>
+
+<div class="cards-title"><span>Parties & Events.</span> <small data-i18n="sec_events">Book your ticket with XGatePay.</small></div>
+<div class="cards-scroll" data-route="fol2.html?category=قنوات">
+<div class="apple-card"><div class="top"><div class="new">ROTANA</div><img class="icon" src="https://www.creationgulf.com/wp-content/uploads/2023/06/25-rotana.jpg" alt="Rotana"></div><h3>حفلة روتانا خليجية<br>ليلة طرب خليجية</h3><img class="main" src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=600" alt="حفلة روتانا"><div class="dots"><i></i><i></i><i></i><i></i></div><p>حفلة روتانا الخليجية، أجمل أغاني الطرب الخليجي، احجز تذكرتك دلوقتي.</p><div class="price-row"><span class="price">من 500 ريال / تذكرة</span><button class="buy">احجز تذكرتك</button></div></div>
+<div class="apple-card"><div class="top"><div class="new">فنان العرب</div><img class="icon" src="https://aghaniaghani.com/wp-content/uploads/2023/07/mhamad-abdo.jpg" alt="محمد عبده"></div><h3>حفل محمد عبده<br>فنان العرب</h3><img class="main" src="https://www.aljawharamag.com/aljawhara/uploads/2020/05/189961-1715205388.jpg" alt="محمد عبده على المسرح"><div class="dots"><i></i><i></i><i></i><i></i></div><p>ليلة استثنائية مع فنان العرب محمد عبده، احجز تذكرتك قبل ما تخلص.</p><div class="price-row"><span class="price">من 650 ريال / تذكرة</span><button class="buy">احجز تذكرتك</button></div></div>
+</div>
+
+<div class="cards-title"><span>Programs for You.</span> <small data-i18n="sec_programs">Start your journey.</small></div>
+<div class="cards-scroll" data-route="fol2.html?category=قنوات">
+<div class="apple-card"><div class="top"><div class="new">7 DAYS</div></div><h3>برنامج توفير<br>7 أيام للتوفير</h3><img class="main" src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>7 أيام توفير.</p><div class="price-row"><span class="price">مجاني</span><button class="buy">ابدأ الآن</button></div></div>
+<div class="apple-card"><div class="top"><div class="new">BEST SELLER</div></div><h3>برنامج VIP<br>21 يوم لمزايا VIP</h3><img class="main" src="https://images.unsplash.com/photo-1506126279646-a697353d3166?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>21 يوم مزايا VIP.</p><div class="price-row"><span class="price">700 ريال</span><button class="buy">انضم الآن</button></div></div>
+</div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4 data-i18n="ft_title">XGatePay - خدمة مميزة</h4>
+      <p data-i18n="ft_desc">منصتك المتكاملة لشحن الألعاب، اشتراكات الذكاء الاصطناعي، والأدوات الرقمية بأسرع طرق الدفع المحلية والآمنة.</p>
+      <div class="footer-badges">
+        <span class="footer-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span data-i18n="ft_fast">تنفيذ سريع</span>
+        </span>
+        <span class="footer-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span data-i18n="ft_safe">حماية وأمان</span>
+        </span>
+        <span class="footer-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span data-i18n="ft_support">دعم مستمر</span>
+        </span>
       </div>
     </div>
+    <div class="footer-col">
+      <h4 data-i18n="ft_links">روابط سريعة</h4>
+      <ul>
+        <li><a href="#" data-i18n="nav_home">الرئيسية</a></li>
+        <li><a href="fol2.html?category=ادوات AI" data-i18n="ft_plans">خدماتنا والباقات</a></li>
+        <li><a href="fol2.html?category=قنوات" data-i18n="ft_avail">طرق الدفع المتاحة</a></li>
+        <li><a href="#" data-i18n="ft_privacy">سياسة الخصوصية والشروط</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="ft_why">لماذا تختارنا؟</h4>
+      <ul>
+        <li data-i18n="ft_w1">• أسعار تنافسية وباقات مرنة</li>
+        <li data-i18n="ft_w2">• سهولة الدفع عبر المحافظ الإلكترونية</li>
+        <li data-i18n="ft_w3">• تجربة استخدام واضحة ومباشرة</li>
+        <li data-i18n="ft_w4">• متابعة مستمرة للطلبات</li>
+      </ul>
+    </div>
   </div>
+  <div class="footer-bottom">
+    <div data-i18n="ft_copy">© 2027 XGatePay.com — جميع الحقوق محفوظة.</div>
+    <div data-i18n="ft_tag">خدمة رقمية موثوقة • XGatePay</div>
+  </div>
+</footer>
 
-  <p id="msg" class="msg"></p>
-  <div class="benefits"><span>تفعيل لحظي</span><span>دعم فني سريع</span><span>تفعيل فوري</span></div>
-  <a class="back-link" href="fol2.html">← ارجع للمنتجات</a>
+<!-- زر الواتساب العائم مع رسالة المساعدة -->
+<div class="wa-widget">
+  <a href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" class="wa-btn" aria-label="تواصل عبر واتساب">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.42 0 .04 5.38.04 12c0 2.11.55 4.17 1.6 5.99L0 24l6.17-1.62A11.94 11.94 0 0 0 12.04 24h.01c6.62 0 12-5.38 12-12 0-3.2-1.25-6.21-3.53-8.52zM12.05 21.97h-.01a9.92 9.92 0 0 1-5.06-1.39l-.36-.22-3.66.96.98-3.57-.24-.37A9.93 9.93 0 0 1 2.04 12c0-5.51 4.49-10 10.01-10 2.67 0 5.18 1.04 7.07 2.93A9.94 9.94 0 0 1 22.05 12c0 5.51-4.49 9.97-10 9.97zm5.47-7.47c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.12 4.52.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+  </a>
+  <div class="wa-popup" id="waPopup">
+    <span data-i18n="wa_help">هل تريد مساعدة؟</span>
+    <button type="button" class="wa-popup-close" id="waPopupClose" aria-label="إغلاق">×</button>
+  </div>
 </div>
 
 <script>
-const SUPABASE_URL = "https://yaupfnfcbjoqnhksnwxv.supabase.co";
-const SUPABASE_KEY = "sb_publishable_yNpWtXO3MGvAcPyIDu3L9w_Y9gzBdN8";
-const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const SUPPORT_URL = "https://wa.me/201064702260";
-const MAX_ATTEMPTS = 4, FIVE_MIN_MS = 5*60*1000, ONE_HOUR_MS = 60*60*1000;
-const params = new URLSearchParams(location.search);
-const productId = params.get('id');
-const urlEgp = params.get('price_egp'), urlUsd = params.get('price');
-let currentEgp = urlEgp || '', currentUsd = urlUsd || '';
-let currentTitle = params.get('plan') || params.get('name') || params.get('product') || 'اشترك';
-let currentDuration = params.get('duration') || (params.get('billing') === 'yearly' ? 'سنوي' : 'شهري');
-let currentPhone = '', currentName = '', generatedCode = '', orderId = null;
-let timerInterval = null, resendClickTimestamps = [], spamToastTimeout = null;
-let selectedMethod = 'vodafone';
-let fawryFileName = '';
-const $ = id => document.getElementById(id);
-function isValidEgyptianPhone(phone){ return /^01[0125][0-9]{8}$/.test((phone || '').trim()); }
-const setMsg = (text, color='red') => { $('msg').textContent=text; $('msg').style.color=color; };
-const timerStorageKey = phone => 'otp_timer_end_' + phone;
-const USDT_ID = '950494944';
-const METHOD_NAMES = {
-  vodafone:['فودافون كاش','حول على محفظة فودافون كاش'],
-  instapay:['انستاباي InstaPay','تحويل لحظي من أي بنك'],
-  xgpay:['Xgpay','بطاقة افتراضية لجميع الخدمات'],
-  fawry:['فوري','ادفع وارفع سكرين شوت التحويل'],
-  usdt:['USDT','تحويل عملات رقمية'],
-  paypal:['PayPal','ادفع بحساب باي بال'],
-  visa:['Visa / MasterCard','ادفع بالفيزا بأمان']
-};
-function getMethodIconHTML(method){
-  if(method==='vodafone') return '<img src="vodass.jpg" alt="فودافون كاش">';
-  if(method==='instapay') return '<img src="Insta.jpg" alt="انستاباي">';
-  if(method==='fawry') return '<img src="farrr.jpg" alt="فوري">';
-  if(method==='xgpay') return '<span class="pm-icon-fallback" style="background:linear-gradient(135deg,#111827,#6d28d9);color:#fbbf24">XG</span>';
-  if(method==='usdt') return '<span class="pm-usdt-ic">₮</span>';
-  if(method==='paypal') return '<span class="pm-pp-p">P</span>';
-  if(method==='visa') return '<span style="display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1"><span class="pm-card-top">VISA</span><span class="pm-mc-dots"><i></i><b></b></span></span>';
-  return '<img src="vodass.jpg" alt="">';
-}
-function updateAllButtons(){
-  const nameOk = ($('name')?.value.trim().length || 0) >= 2;
-  if($('btnContinue')) $('btnContinue').disabled = !nameOk;
-  const phoneOk = isValidEgyptianPhone($('phone')?.value || '');
-  if($('btn1')) $('btn1').disabled = !phoneOk;
-  const codeOk = /^\d{4}$/.test($('code')?.value.trim() || '');
-  if($('btn2')) $('btn2').disabled = !codeOk;
-  if($('btnPay')) $('btnPay').disabled = !isPayReady();
-  const senderOk = isValidEgyptianPhone($('senderPhone')?.value || '');
-  if($('btnConfirmManual')) $('btnConfirmManual').disabled = !senderOk;
-}
-function isPayReady(){
-  if(selectedMethod==='vodafone' || selectedMethod==='instapay') return true;
-  if(selectedMethod==='xgpay') return ($('xgCardHolder')?.value.trim().length || 0) > 1;
-  if(selectedMethod==='fawry') return !!fawryFileName && isValidEgyptianPhone($('senderPhone')?.value || '');
-  if(selectedMethod==='usdt') return ($('txnId')?.value.trim().length || 0) > 3;
-  if(selectedMethod==='paypal') return ($('paypalEmail')?.value.trim().length || 0) > 3;
-  if(selectedMethod==='visa'){
-    const num = ($('cardNumber')?.value || '').replace(/\D/g,'');
-    return num.length >= 15 && ($('cardName')?.value.trim().length || 0) > 1 && ($('cardExp')?.value.trim().length || 0) > 3 && ($('cardCvv')?.value.trim().length || 0) >= 3 && ($('cardAddress')?.value.trim().length || 0) > 2;
+const sunSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+const moonSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+let currentLang = 'ar';
+
+const i18n = {
+  ar: {
+    title: 'XGatePay - بوابة دفع رقمية',
+    nav_home: 'الرئيسية',
+    nav_services: 'خدماتنا',
+    nav_methods: 'طرق الدفع',
+    nav_prices: 'الأسعار',
+    nav_contact: 'تواصل معنا',
+    day_mode: 'وضع نهاري',
+    night_mode: 'وضع ليلي',
+    badge: 'بوابة دفع رقمية آمنة وموثوقة',
+    hero_title: 'معك في <b>أي مكان</b>',
+    hero_desc: 'ادفع، اشحن، واشتري كل خدماتك أونلاين في ثواني، بفودافون كاش، بدون فيزا.',
+    search_ph: 'ابحث عن أي خدمة أو موقع...',
+    phone_paid: 'تم الدفع بنجاح',
+    phone_sub: 'XGatePay - عملية دفع آمنة 100%',
+    phone_fast: 'فوري تأكيد',
+    phone_safe: 'آمن 100%',
+    week_tx: 'عملياتك هذا الأسبوع',
+    week_sub: 'دفعك أسرع وأسهل مع XGatePay',
+    sec_ai: 'All your AI tools in one place.',
+    sec_pro: 'For creators & traders.',
+    sec_games: 'Top up your game.',
+    sec_save: 'Right here at XGatePay.',
+    sec_events: 'Book your ticket with XGatePay.',
+    sec_programs: 'Start your journey.',
+    ft_title: 'XGatePay - خدمة مميزة',
+    ft_desc: 'منصتك المتكاملة لشحن الألعاب، اشتراكات الذكاء الاصطناعي، والأدوات الرقمية بأسرع طرق الدفع المحلية والآمنة.',
+    ft_fast: 'تنفيذ سريع',
+    ft_safe: 'حماية وأمان',
+    ft_support: 'دعم مستمر',
+    ft_links: 'روابط سريعة',
+    ft_plans: 'خدماتنا والباقات',
+    ft_avail: 'طرق الدفع المتاحة',
+    ft_privacy: 'سياسة الخصوصية والشروط',
+    ft_why: 'لماذا تختارنا؟',
+    ft_w1: '• أسعار تنافسية وباقات مرنة',
+    ft_w2: '• سهولة الدفع عبر المحافظ الإلكترونية',
+    ft_w3: '• تجربة استخدام واضحة ومباشرة',
+    ft_w4: '• متابعة مستمرة للطلبات',
+    ft_copy: '© 2027 XGatePay.com — جميع الحقوق محفوظة.',
+    ft_tag: 'خدمة رقمية موثوقة • XGatePay',
+    wa_help: 'هل تريد مساعدة؟'
+  },
+  en: {
+    title: 'XGatePay - Digital Payment Gateway',
+    nav_home: 'Home',
+    nav_services: 'Services',
+    nav_methods: 'Payment Methods',
+    nav_prices: 'Pricing',
+    nav_contact: 'Contact Us',
+    day_mode: 'Day Mode',
+    night_mode: 'Night Mode',
+    badge: 'Safe & Trusted Digital Payment Gateway',
+    hero_title: 'With You <b>Anywhere</b>',
+    hero_desc: 'Pay, top up, and buy all your digital services online in seconds with Vodafone Cash, no card needed.',
+    search_ph: 'Search any service or website...',
+    phone_paid: 'Payment Successful',
+    phone_sub: 'XGatePay - 100% Secure Payment',
+    phone_fast: 'Instant Confirm',
+    phone_safe: '100% Safe',
+    week_tx: 'Your Weekly Activity',
+    week_sub: 'Faster & easier payments with XGatePay',
+    sec_ai: 'All your AI tools in one place.',
+    sec_pro: 'For creators & traders.',
+    sec_games: 'Top up your game.',
+    sec_save: 'Right here at XGatePay.',
+    sec_events: 'Book your ticket with XGatePay.',
+    sec_programs: 'Start your journey.',
+    ft_title: 'XGatePay - Premium Service',
+    ft_desc: 'Your all-in-one platform for game top-ups, AI subscriptions, and digital tools with fast local payments.',
+    ft_fast: 'Fast Delivery',
+    ft_safe: 'Security First',
+    ft_support: '24/7 Support',
+    ft_links: 'Quick Links',
+    ft_plans: 'Services & Plans',
+    ft_avail: 'Payment Methods',
+    ft_privacy: 'Privacy & Terms',
+    ft_why: 'Why Choose Us?',
+    ft_w1: '• Competitive prices & flexible plans',
+    ft_w2: '• Easy wallet & instant checkout',
+    ft_w3: '• Clean & direct user experience',
+    ft_w4: '• Continuous order tracking',
+    ft_copy: '© 2027 XGatePay.com — All rights reserved.',
+    ft_tag: 'Trusted Digital Service • XGatePay',
+    wa_help: 'Need help?'
   }
-  return false;
+};
+
+function updateThemeLabel() {
+  const isDark = document.body.classList.contains('dark-mode');
+  const dict = i18n[currentLang];
+  document.getElementById('themeIcon').innerHTML = isDark ? sunSvg : moonSvg;
+  document.getElementById('themeLabel').textContent = isDark ? dict.day_mode : dict.night_mode;
 }
-document.addEventListener('input', updateAllButtons);
-document.addEventListener('change', updateAllButtons);
-function toggleMenu(e){ e.stopPropagation(); $('navDropdown').classList.toggle('hidden'); }
-function closeMenu(){ $('navDropdown').classList.add('hidden'); }
-function openSupport(){ closeMenu(); window.open(SUPPORT_URL, '_blank', 'noopener,noreferrer'); }
-function toggleGuide(){ closeMenu(); $('guideBox').classList.toggle('hidden'); }
-function goBackShop(){ closeMenu(); location.href = 'fol2.html'; }
-document.addEventListener('click', e => { if(!$('navDropdown').classList.contains('hidden') && !$('navDropdown').contains(e.target) && !$('menuBtn').contains(e.target)){ closeMenu(); } });
-function copyText(txt, btn){
-  const done = ()=>{
-    if(!btn) return;
-    const old = btn.textContent;
-    btn.textContent = 'تم النسخ ✓';
-    btn.classList.add('copied');
-    setTimeout(()=>{ btn.textContent = old; btn.classList.remove('copied'); }, 2000);
-  };
-  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(()=>done()); }
-  else { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done(); }
+
+function toggleDarkMode() {
+  document.body.classList.toggle('dark-mode');
+  updateThemeLabel();
 }
-function closePayMethods(){ $('payMethods').classList.add('hidden'); $('payCloseBtn').classList.add('hidden'); const info = METHOD_NAMES[selectedMethod] || METHOD_NAMES.vodafone; $('collapsedMethodName').textContent = info[0]; $('collapsedMethodDesc').textContent = info[1]; $('collapsedMethodIcon').innerHTML = getMethodIconHTML(selectedMethod); $('payCollapsed').classList.remove('hidden'); }
-function expandPayMethods(){ $('payMethods').classList.remove('hidden'); $('payCloseBtn').classList.remove('hidden'); $('payCollapsed').classList.add('hidden'); }
-function selectPayMethod(method){ selectedMethod = method; document.querySelectorAll('.pay-method').forEach(b=>b.classList.toggle('active', b.dataset.method===method)); renderPayForm(); closePayMethods(); }
-function renderPayForm(){
-  const area = $('payFormArea');
-  const amount = currentEgp ? Number(currentEgp).toLocaleString('en-US') + ' EGP' : (currentUsd ? '$'+Number(currentUsd).toFixed(2) : '');
-  if(selectedMethod==='vodafone' || selectedMethod==='instapay'){ area.innerHTML = ''; updateAllButtons(); return; }
-  if(selectedMethod==='xgpay'){ area.innerHTML = '<div class="pay-form-box"><h4>Xgpay - بطاقة افتراضية</h4><p style="font-size:11.5px;color:#4b5563;margin-bottom:8px">ادفع مبلغ <b>'+amount+'</b> ببطاقة Xgpay الافتراضية، شغالة على جميع الخدمات.</p><div class="xg-card-preview"><div class="xg-top"><span>Xgpay</span><span>VIRTUAL CARD</span></div><div class="xg-num">5312 •••• •••• 2026</div><div class="xg-bot"><span>'+(currentName||'XGPAY USER')+'</span><span>12/28</span></div></div><div class="field plain"><input id="xgCardHolder" placeholder="الاسم على البطاقة" value="'+(currentName||'')+'"></div><p style="font-size:11px;color:#6b7280;text-align:center;margin:6px 0 0">هيتم خصم المبلغ من بطاقتك الافتراضية وتفعيل الخدمة فورا.</p></div>'; }
-  if(selectedMethod==='fawry'){ area.innerHTML = '<div class="pay-form-box"><h4>فوري</h4><p style="font-size:11.5px;color:#4b5563;margin-bottom:8px">ادفع مبلغ <b>'+amount+'</b> عن طريق فوري، وبعدين ارفع سكرين شوت التحويل.</p><label class="file-box">📷 اضغط هنا لرفع سكرين شوت التحويل<input type="file" id="fawryFile" accept="image/*" onchange="onFawryFile(this)"><div class="file-name" id="fawryFileName"></div></label><div class="field plain"><input id="senderPhone" placeholder="رقم المحول منه - 01xxxxxxxxx" inputmode="numeric"></div></div>'; }
-  if(selectedMethod==='usdt'){ area.innerHTML = '<div class="pay-form-box"><h4>USDT</h4><p style="font-size:11.5px;color:#4b5563;margin-bottom:8px">حول مبلغ <b>'+amount+'</b> على العنوان ده، وبعدين حط الـ TXID.</p><div class="copy-box"><b dir="ltr">ID '+USDT_ID+'</b><button class="copy-btn" type="button" onclick="copyText(\''+USDT_ID+'\',this)">نسخ</button></div><div class="field plain"><input id="txnId" placeholder="TXID - رقم عملية التحويل"></div></div>'; }
-  if(selectedMethod==='paypal'){ area.innerHTML = '<div class="pay-form-box"><h4>PayPal</h4><p style="font-size:11.5px;color:#4b5563;margin-bottom:8px">ادفع مبلغ <b>'+amount+'</b> بحساب باي بال، وبعدين اكتب عنوان المحول بيه.</p><div class="field plain"><input id="paypalEmail" placeholder="إيميل / عنوان المحول بيه" type="email"></div><div class="field plain"><input id="txnId" placeholder="رقم عملية التحويل - اختياري"></div></div>'; }
-  if(selectedMethod==='visa'){ area.innerHTML = '<div class="pay-form-box"><h4>الدفع بالفيزا</h4><p style="font-size:11.5px;color:#4b5563;margin-bottom:8px">ادفع مبلغ <b>'+amount+'</b> بالفيزا / ماستر كارد بأمان.</p><div class="field plain"><input id="cardName" placeholder="الاسم على الكارت"></div><div class="field plain field-lock"><input id="cardNumber" placeholder="رقم الكارت - 16 رقم" maxlength="19" inputmode="numeric"></div><div style="display:flex;gap:8px"><div class="field plain" style="flex:1"><input id="cardExp" placeholder="MM / YY"></div><div class="field plain field-help" style="flex:1"><input id="cardCvv" placeholder="CVV" maxlength="4" inputmode="numeric"></div></div><div class="field plain"><input id="cardAddress" placeholder="العنوان"></div></div>'; }
-  updateAllButtons();
+
+// Auto Slider - 3 سلايدرات
+const nagaSlides = [
+  {
+    src: 'cho.jpg',
+    title_ar: 'ادفع في ثواني<br><span>من غير فيزا</span>',
+    title_en: 'Pay in Seconds<br><span>No Card Needed</span>'
+  },
+  {
+    src: 'q1q.jpg',
+    title_ar: 'حول فلوسك<br><span>من أي محفظة مختلفة بسهوله</span>',
+    title_en: 'Transfer Easily<br><span>From Any Wallet</span>'
+  },
+  {
+    src: 'Hua.jpg',
+    title_ar: 'مصر - السعودية<br><span>من فودافون كاش مع منصة XGatePay</span>',
+    title_en: 'Egypt - KSA<br><span>Vodafone Cash with XGatePay</span>'
+  }
+];
+let nagaIndex = 0;
+const nagaSliderEl = document.getElementById('nagaSlider');
+const nagaTitleEl = document.getElementById('nagaTitle');
+
+function applySlideTitle() {
+  const slide = nagaSlides[nagaIndex];
+  nagaTitleEl.innerHTML = currentLang === 'ar' ? slide.title_ar : slide.title_en;
 }
-function onFawryFile(inp){ if(inp.files && inp.files[0]){ fawryFileName = inp.files[0].name; $('fawryFileName').textContent = 'تم رفع: ' + fawryFileName; } updateAllButtons(); }
-async function submitPayMethod(){
-  const btn = $('btnPay'); btn.disabled = true;
-  try{
-    if(!orderId) throw new Error('رقم الطلب غير موجود');
-    let update = { status:'awaiting_payment', payment_method:selectedMethod };
-    if(selectedMethod==='vodafone' || selectedMethod==='instapay'){
-      const {error} = await client.from('orders').update(update).eq('id',orderId); if(error) throw error; showPaymentInstructions(); return;
+
+function toggleLanguage() {
+  currentLang = currentLang === 'ar' ? 'en' : 'ar';
+  const dict = i18n[currentLang];
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+  document.title = dict.title;
+  document.getElementById('langLabel').textContent = currentLang === 'ar' ? 'AR' : 'EN';
+  document.getElementById('realSearchInput').placeholder = dict.search_ph;
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] !== undefined) {
+      el.innerHTML = dict[key];
     }
-    if(selectedMethod==='xgpay'){ const holder = $('xgCardHolder')?.value.trim() || currentName || ''; if(!holder) throw new Error('اكتب الاسم على البطاقة'); update.sender_phone = holder; update.transaction_id = 'XGPAY_CARD:5312-2026'; }
-    if(selectedMethod==='fawry'){ if(!fawryFileName) throw new Error('ارفع سكرين شوت التحويل الأول'); const sender = $('senderPhone')?.value.trim() || ''; if(!isValidEgyptianPhone(sender)) throw new Error('اكتب رقم المحول منه صح، لازم يبدأ بـ 010 أو 011 أو 012 أو 015'); update.sender_phone = sender; update.transaction_id = 'FAWRY_SCREEN:' + fawryFileName; }
-    if(selectedMethod==='usdt'){ const txid = $('txnId')?.value.trim() || ''; if(!txid) throw new Error('حط الـ TXID الأول'); update.transaction_id = txid; }
-    if(selectedMethod==='paypal'){ const email = $('paypalEmail')?.value.trim() || ''; if(!email) throw new Error('اكتب إيميل / عنوان المحول بيه'); update.sender_phone = email; update.transaction_id = $('txnId')?.value.trim() || null; }
-    if(selectedMethod==='visa'){ const num = ($('cardNumber')?.value || '').replace(/\D/g,''); const name = $('cardName')?.value.trim() || ''; const exp = $('cardExp')?.value.trim() || ''; const cvv = $('cardCvv')?.value.trim() || ''; const addr = $('cardAddress')?.value.trim() || ''; if(num.length < 15) throw new Error('اكتب رقم الكارت صح'); if(!name) throw new Error('اكتب الاسم على الكارت'); if(!exp || !cvv) throw new Error('اكتب تاريخ الانتهاء والـ CVV'); if(!addr) throw new Error('اكتب العنوان'); update.sender_phone = name; update.transaction_id = 'VISA:' + num.slice(-4) + ' | ' + addr; }
-    const {error} = await client.from('orders').update({...update, status:'pending_review'}).eq('id',orderId); if(error) throw error;
-    $('step3').classList.add('hidden'); $('step4').classList.add('hidden'); $('step5').classList.remove('hidden'); setMsg(''); startPollingOrder();
-  }catch(e){ setMsg('تعذر حفظ بيانات الدفع: '+(e.message||e)); } finally{ btn.disabled=false; updateAllButtons(); }
+  });
+
+  updateThemeLabel();
+  applySlideTitle();
 }
-function renderPrice(){ const usd = currentUsd ? '$' + Number(currentUsd).toFixed(2) : ''; const egp = currentEgp ? Number(currentEgp).toLocaleString('en-US') + ' ج' : ''; $('priceUsdTop').textContent = usd || egp; $('priceTotal').textContent = usd || egp; $('btnPay').textContent = 'Pay Now - ' + (usd || egp); }
-function renderImage(url){ if(!url) return; $('pImg').src=url; $('pImg').style.display='block'; $('fallback').style.display='none'; $('pImg').onerror=()=>{$('pImg').style.display='none';$('fallback').style.display='grid';}; }
-async function loadProductDetails(){ if(!productId){ setMsg('لم يتم تمرير رقم المنتج في الرابط.'); return; } const {data,error}=await client.from('products').select('*').eq('id',productId).single(); if(error||!data){ setMsg('تعذر تحميل بيانات المنتج: '+(error?.message||'المنتج غير موجود')); return; } if(data.name){ currentTitle=data.name; $('title').textContent=data.name; } currentEgp = data.price_egp ?? urlEgp; currentUsd = data.price_usd ?? data.price ?? urlUsd; if(data.duration) currentDuration=data.duration; $('duration').textContent=currentDuration; renderPrice(); $('fallback').textContent = data.name ? data.name[0] : 'E'; renderImage(data.image_url||data.icon_url||data.img||data.image||''); }
-$('title').textContent=currentTitle; $('duration').textContent=currentDuration; renderPrice(); loadProductDetails();
-function setStep(n){ $('stepsBar').setAttribute('data-progress', String(n)); ['st1','st2','st3'].forEach((id,i)=>{ const el = $(id); el.classList.remove('on','done'); if(i < n-1) el.classList.add('done'); if(i === n-1) el.classList.add('on'); const circle = el.querySelector('.step-circle'); if(i < n-1) circle.textContent = '✓'; else circle.textContent = String(i+1); }); }
-function goToVerify(){ const n = $('name').value.trim(); if(n.length < 2){ setMsg('اكتب اسمك بالكامل الأول'); return; } currentName = n; $('step1').classList.add('hidden'); $('step2').classList.remove('hidden'); setStep(2); updateAllButtons(); }
-function formatMMSS(ms){ const s=Math.max(0,Math.ceil(ms/1000)); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
-function setResendButtonState(can){ $('btnResend').disabled=!can; }
-function startFiveMinuteTimer(phone, reset=true){ if(timerInterval) clearInterval(timerInterval); const key=timerStorageKey(phone); let end=Number(localStorage.getItem(key)||0); if(reset||!end||end<=Date.now()){ end=Date.now()+FIVE_MIN_MS; localStorage.setItem(key,String(end)); } const tick=()=>{const rem=end-Date.now(); if(rem>0){setResendButtonState(false);$('timerText').textContent=formatMMSS(rem);}else{clearInterval(timerInterval);$('timerText').textContent='00:00';setResendButtonState(true);}}; tick(); timerInterval=setInterval(tick,1000); }
-function stopTimer(){if(timerInterval)clearInterval(timerInterval);}
-function lockVerificationUI(text){stopTimer();$('code').disabled=true;$('btn2').disabled=true;setResendButtonState(false);setMsg(text);}
-function showSpamWarning(){ $('spamToast').classList.remove('hidden'); clearTimeout(spamToastTimeout); spamToastTimeout=setTimeout(()=>$('spamToast').classList.add('hidden'),2500); }
-$('btnResend').addEventListener('click',()=>{const now=Date.now();resendClickTimestamps=resendClickTimestamps.filter(t=>now-t<=1000);resendClickTimestamps.push(now);if(resendClickTimestamps.length>=3){showSpamWarning();resendClickTimestamps=[];}},true);
-async function getBlockRow(phone){ const {data}=await client.from('phone_blocks').select('*').eq('phone',phone).maybeSingle(); return data||null; }
-async function checkBlocked(phone){ const row=await getBlockRow(phone); if(row?.blocked_until){const until=new Date(row.blocked_until); if(until>new Date()) return 'رقمك اتحظر بسبب كثرة المحاولات. حاول بعد '+Math.ceil((until-Date.now())/60000)+' دقيقة.';} return null; }
-async function registerFailedAttempt(phone, reason){ const row=await getBlockRow(phone); const used=(row?.blocked_until&&new Date(row.blocked_until)<=new Date())?0:(row?.attempts||0); const attempts=used+1; if(attempts>=MAX_ATTEMPTS){ const until=new Date(Date.now()+ONE_HOUR_MS).toISOString(); await client.from('phone_blocks').upsert({phone,attempts,blocked_until:until}); if(orderId) await client.from('orders').update({status:'blocked'}).eq('id',orderId); lockVerificationUI('حاولت '+MAX_ATTEMPTS+' مرات، رقمك اتحظر ساعة'); $('attemptsInfo').textContent='المحاولات: '+attempts+' / '+MAX_ATTEMPTS+' (محظور)'; return {blocked:true,attempts}; } await client.from('phone_blocks').upsert({phone,attempts,blocked_until:null}); $('attemptsInfo').textContent='المحاولات المستخدمة: '+attempts+' من '+MAX_ATTEMPTS; setMsg(reason+' - متبقي '+(MAX_ATTEMPTS-attempts)+' محاولات'); return {blocked:false,attempts}; }
-async function callCreateOrderRpc(name,phone){ if(!productId) throw new Error('رابط المنتج لا يحتوي على id'); return await client.rpc('create_order_with_otp',{p_customer_name:name,p_phone:phone,p_product_id:parseInt(productId,10)}); }
-async function requestCode(){ const name = $('name').value.trim() || currentName; const phone=$('phone').value.trim(), btn=$('btn1'); if(name.length<2){setMsg('اكتب اسمك بشكل صحيح');return;} if(!isValidEgyptianPhone(phone)){setMsg('رقم الواتس لازم يبدأ بـ 010 أو 011 أو 012 أو 015');return;} btn.disabled=true; setMsg('جاري إنشاء الطلب وإرسال الكود...','#1557a8'); try{ const blocked=await checkBlocked(phone); if(blocked){setMsg(blocked);return;} currentPhone=phone;currentName=name; const {data,error}=await callCreateOrderRpc(name,phone); if(error) throw error; if(!data?.order_id || data.code==null) throw new Error('استجابة غير متوقعة'); orderId=data.order_id;generatedCode=String(data.code).padStart(4,'0'); $('attemptsInfo').textContent='المحاولات: '+((await getBlockRow(phone))?.attempts||0)+' من '+MAX_ATTEMPTS; $('enterInfo').classList.add('hidden');$('enterCode').classList.remove('hidden');$('showPhone').textContent=phone; setMsg('تم إنشاء طلب بنجاح Code','#07845d');startFiveMinuteTimer(phone,true); }catch(e){ setMsg('تعذر إرسال الكود: '+(e.message||e)); } finally{ btn.disabled=false; updateAllButtons(); } }
-async function resendCode(){ if(!currentPhone)return; const end=Number(localStorage.getItem(timerStorageKey(currentPhone))||0); if(end>Date.now()){setResendButtonState(false);return;} setResendButtonState(false); try{ const blocked=await checkBlocked(currentPhone);if(blocked){lockVerificationUI(blocked);return;} const attempt=await registerFailedAttempt(currentPhone,'تم طلب إعادة إرسال الكود'); if(attempt.blocked)return; const {data,error}=await callCreateOrderRpc(currentName||'عميل',currentPhone); if(error)throw error; orderId=data.order_id;generatedCode=String(data.code).padStart(4,'0'); setMsg('تم طلب كود جديد.','#07845d'); startFiveMinuteTimer(currentPhone,true); }catch(e){setResendButtonState(true);setMsg('تعذر إعادة إرسال الكود: '+(e.message||e));} }
-async function verifyCode(){ const code=$('code').value.trim(); if(!/^\d{4}$/.test(code)){setMsg('اكتب كود 4 أرقام');return;} if(!currentPhone||!orderId){setMsg('جلسة التحقق غير مكتملة.');return;} $('btn2').disabled=true; try{ const blocked=await checkBlocked(currentPhone);if(blocked){lockVerificationUI(blocked);return;} if(code!==generatedCode){await registerFailedAttempt(currentPhone,'الكود غير صحيح');return;} stopTimer();localStorage.removeItem(timerStorageKey(currentPhone)); const upd=await client.from('orders').update({status:'pending'}).eq('id',orderId); if(upd.error)throw upd.error; await client.from('phone_blocks').upsert({phone:currentPhone,attempts:0,blocked_until:null}); setMsg('تم التحقق بنجاح! اختر طريقة الدفع.','#07845d'); openPaymentScreen(); }catch(e){setMsg('تعذر تأكيد الطلب: '+(e.message||e));} finally{if(!$('code').disabled)$('btn2').disabled=false; updateAllButtons();} }
-function openPaymentScreen(){ $('step1').classList.add('hidden');$('step2').classList.add('hidden');$('step3').classList.remove('hidden'); setStep(3); expandPayMethods(); selectPayMethod('vodafone'); expandPayMethods(); renderPrice(); updateAllButtons(); if(window.fbq){ fbq('track','InitiateCheckout',{content_name: currentTitle, value: parseFloat(currentUsd||0) || 0, currency:'USD'}); } }
-function showPaymentInstructions(){ $('step3').classList.add('hidden'); $('step4').classList.remove('hidden'); $('payServiceName').textContent = currentTitle; $('payAmount').textContent = currentEgp ? Number(currentEgp).toLocaleString('en-US') + ' EGP' : (currentUsd ? '$'+Number(currentUsd).toFixed(2) : ''); setStep(3); setMsg(''); updateAllButtons(); }
-async function confirmManualPayment(){ const sender=$('senderPhone').value.trim(); if(!isValidEgyptianPhone(sender)){ setMsg('اكتب رقم المحول منه صح، لازم يبدأ بـ 010 أو 011 أو 012 أو 015'); return; } const {error}=await client.from('orders').update({status:'pending_review',sender_phone:sender,transaction_id:null}).eq('id',orderId); if(error){ setMsg('حصل مشكلة: '+error.message); return; } $('step4').classList.add('hidden'); $('step5').classList.remove('hidden'); setMsg(''); startPollingOrder(); }
-function startPollingOrder(){
-  const poll=setInterval(async ()=>{
-    const {data}=await client.from('orders').select('status').eq('id',orderId).single();
-    if(!data) return;
-    if(data.status==='accepted'){
-      clearInterval(poll);
-      if(window.fbq){ fbq('track','Purchase',{value: parseFloat(currentUsd||0) || 0, currency:'USD', content_name: currentTitle}); }
-      if($('waitingBox')) $('waitingBox').style.display='none';
-      const safeName = (currentName||'').replace(/</g,'&lt;');
-      const safeTitle = (currentTitle||'').replace(/</g,'&lt;');
-      const safePhone = (currentPhone||'').replace(/</g,'&lt;');
-      $('finalResult').innerHTML = '<div class="success-card"><div class="success-check">✓</div><h2>تم قبول طلبك بنجاح</h2><p class="sub">شكرا ليك، طلبك اتسجل عندنا</p><div class="success-rows"><div class="success-row"><span>الاسم</span><b>'+safeName+'</b></div><div class="success-row"><span>الطلب</span><b>'+safeTitle+' - '+currentDuration+'</b></div><div class="success-row"><span>رقم الواتس</span><b dir="ltr">'+safePhone+'</b></div></div><div class="whats-box"><svg viewBox="0 0 32 32" fill="#16a34a"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.1 1.6 5.8L4 28l7.4-1.5c1.7.9 3.6 1.5 5.6 1.5 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.4.9.9-4.3-.3-.4c-1-1.5-1.5-3.3-1.5-5.1 0-5.2 4.2-9.4 9.4-9.4s9.4 4.2 9.4 9.4-4.3 9.5-9 9.5zm5.2-7c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.3-.7.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.5-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.2-.2-.5-.3z"/></svg><span>سيتم التواصل معك فورا خلال الواتس</span></div></div>';
+
+// حركة كتابة ومسح رابط الموقع + التحويل لخانة بحث عند الضغط
+const urlText = 'www.xgatepay.com';
+const searchBox = document.getElementById('searchBox');
+const typedUrlEl = document.getElementById('typedUrl');
+const typedCursor = document.getElementById('typedCursor');
+const realSearchInput = document.getElementById('realSearchInput');
+
+let charIndex = 0;
+let isDeleting = false;
+let isTypingPaused = false;
+let typingTimer = null;
+
+function typeUrlLoop() {
+  if (isTypingPaused) return;
+  if (!isDeleting) {
+    typedUrlEl.textContent = urlText.slice(0, charIndex + 1);
+    charIndex++;
+    if (charIndex === urlText.length) {
+      isDeleting = true;
+      typingTimer = setTimeout(typeUrlLoop, 1800);
+      return;
     }
-    if(data.status==='rejected'){
-      clearInterval(poll);
-      $('finalResult').innerHTML='<div style="background:#fdecea;border:1px solid #e74c3c;padding:14px;border-radius:8px;color:#c0392b;font-weight:700">❌ حدث خطأ، حاول مجددا</div>';
+    typingTimer = setTimeout(typeUrlLoop, 110);
+  } else {
+    typedUrlEl.textContent = urlText.slice(0, charIndex - 1);
+    charIndex--;
+    if (charIndex === 0) {
+      isDeleting = false;
+      typingTimer = setTimeout(typeUrlLoop, 450);
+      return;
     }
-  },5000);
+    typingTimer = setTimeout(typeUrlLoop, 60);
+  }
 }
-let lastChecked='';
-$('phone').addEventListener('input',async e=>{ const val=e.target.value.trim(); if(!isValidEgyptianPhone(val)){if(lastChecked){lastChecked='';setMsg('','');}return;} if(val===lastChecked)return; lastChecked=val; const blocked=await checkBlocked(val); if(blocked&&$('phone').value.trim()===val) setMsg(blocked); });
-updateAllButtons();
+
+searchBox.addEventListener('click', () => {
+  if (isTypingPaused) return;
+  isTypingPaused = true;
+  clearTimeout(typingTimer);
+  searchBox.classList.add('is-editing');
+  typedUrlEl.style.display = 'none';
+  typedCursor.style.display = 'none';
+  realSearchInput.style.display = 'block';
+  realSearchInput.focus();
+});
+
+realSearchInput.addEventListener('blur', () => {
+  if (realSearchInput.value.trim() !== '') return;
+  searchBox.classList.remove('is-editing');
+  realSearchInput.style.display = 'none';
+  typedUrlEl.style.display = 'inline';
+  typedCursor.style.display = 'inline-block';
+  isTypingPaused = false;
+  typeUrlLoop();
+});
+
+typeUrlLoop();
+
+setInterval(() => {
+  nagaSliderEl.style.opacity = '0';
+  nagaTitleEl.style.opacity = '0';
+  setTimeout(() => {
+    nagaIndex = (nagaIndex + 1) % nagaSlides.length;
+    nagaSliderEl.src = nagaSlides[nagaIndex].src;
+    applySlideTitle();
+    nagaSliderEl.style.opacity = '1';
+    nagaTitleEl.style.opacity = '1';
+  }, 250);
+}, 10000);
+
+// إظهار رسالة الواتساب بعد دقيقتين (120000 مللي ثانية)
+const waPopup = document.getElementById('waPopup');
+const waPopupClose = document.getElementById('waPopupClose');
+
+setTimeout(() => {
+  waPopup.classList.add('show');
+}, 120000);
+
+waPopupClose.addEventListener('click', () => {
+  waPopup.classList.remove('show');
+});
+
+// توجيه الكروت والأزرار إلى كتالوج fol2.html حسب القسم
+document.querySelectorAll('.cards-scroll[data-route]').forEach(row => {
+  const route = row.dataset.route;
+  row.querySelectorAll('.apple-card').forEach(card => {
+    card.addEventListener('click', () => {
+      window.location.href = route;
+    });
+    const btn = card.querySelector('.buy');
+    if (btn) {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        window.location.href = route;
+      });
+    }
+  });
+});
 </script>
 </body>
 </html>
