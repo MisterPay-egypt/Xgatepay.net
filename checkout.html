@@ -190,6 +190,13 @@ h2.sec{font-size:15px;font-weight:800;margin:0 0 8px;color:#111827;display:flex;
 .panel-body{padding:12px;background:#ffffff}
 .panel-inner-gray{background:#f7f8fa;border:1px solid #eceef2;border-radius:10px;padding:10px}
 
+/* الرمادي المحيط في خطوة تعليمات التحويل: أزرق + وردي منقوع في أرجواني */
+#step4 .panel-inner-gray{
+  background:linear-gradient(135deg, rgba(59,130,246,.22) 0%, rgba(124,58,237,.30) 52%, rgba(236,72,153,.24) 100%);
+  border:1px solid rgba(139,92,246,.42);
+  box-shadow:inset 0 0 18px rgba(109,40,217,.12);
+}
+
 .panel-orange{background:#ffffff;border-color:#e5e7eb;overflow:hidden}
 .panel-orange .panel-head{background:#ff7a00;border-bottom-color:#f97316}
 .panel-orange .panel-head h2{color:#fff}
@@ -329,7 +336,7 @@ h2.sec{font-size:15px;font-weight:800;margin:0 0 8px;color:#111827;display:flex;
       </div>
       <div class="or-row">OR</div>
       <div class="brands">
-        <span class="brand-ic">Klarna.</span><span class="brand-ic" style="color:#5a31f4">affirm</span><span class="brand-ic visa">VISA</span><span class="brand-ic mc"><i></i><b></b></span><span class="brand-ic amex">AMEX</span><span class="brand-ic discover">DISCOVER</span><span class="brand-ic"></span>
+        <span class="brand-ic">Klarna.</span><span class="brand-ic" style="color:#5a31f4">affirm</span><span class="brand-ic visa">VISA</span><span class="brand-ic mc"><i></i><b></b></span><span class="brand-ic amex">AMEX</span><span class="brand-ic discover">DISCOVER</span><span class="brand-ic">JCB</span>
       </div>
       <div class="exp-img-row">
         <button class="exp-img-btn" type="button"><img src="Ple.jpg" alt="Apple Pay"></button>
@@ -699,4 +706,3 @@ updateAllButtons();
 </script>
 </body>
 </html>
-
