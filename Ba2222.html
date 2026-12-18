@@ -112,7 +112,7 @@ nav a:hover {color:#D44B83;}
 .hero p {color:#FFEBF3; max-width:650px; margin:0 auto 12px; line-height:1.75; font-size:14px; padding:0 6px;}
 
 .showcase {position:relative; display:flex; justify-content:center; align-items:flex-end; margin-top:20px; padding-bottom:40px;}
-.laptop {width:68%; max-width:760px; background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 30px 60px rgba(95,15,48,.35); position:relative; z-index:2;}
+.laptop {width:68%; max-width:760px; background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 30px 60px rgba(95,15,48,.35); position:relative; z-index:2; transition:box-shadow 0.25s ease;}
 .laptop-top {background:#FCE6F0; padding:14px; display:flex; gap:8px; align-items:center;}
 .dot {width:10px; height:10px; border-radius:50%; background:#FF5F57;}
 .dot:nth-child(2){background:#FEBC2E;} .dot:nth-child(3){background:#28C840;}
@@ -334,7 +334,14 @@ body.dark-mode .btn-top {background:#FFF0F6; color:#7D2248; border-color:#F2C2D6
 body.dark-mode .apple-card {background:#22121A; color:#F8EEF3; border:1px solid #381D2B;}
 body.dark-mode .apple-card p {color:#D4BAC6;}
 body.dark-mode .apple-card .icon {background:#2D1823; border-color:#432333;}
-body.dark-mode .laptop,
+body.dark-mode .laptop {
+  background:#22121A;
+  color:#FFFFFF;
+  border:1px solid rgba(212,75,131,0.34);
+  box-shadow:0 0 0 1px rgba(255,255,255,0.05), 0 0 28px rgba(212,75,131,0.26), 0 18px 42px rgba(72,22,46,0.52);
+}
+body.dark-mode .laptop-body,
+body.dark-mode .laptop-body h3 {color:#FFFFFF;}
 body.dark-mode .phone,
 body.dark-mode .card-small {background:#22121A; color:#F8EEF3; border:1px solid #381D2B;}
 body.dark-mode .laptop-top {background:#2D1722;}
