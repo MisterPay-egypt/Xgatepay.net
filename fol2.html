@@ -86,30 +86,26 @@ header,.cat-row,.marquee-sec,.plans,.faq,footer{position:relative;z-index:1}
 .wa-panel-cta svg{width:16px;height:16px;fill:#22c55e}
 .wa-panel-foot{text-align:center;font-size:10px;color:#6b7280}
 
-/* كروت الأقسام العلوية */
+/* كروت الأقسام العلوية بالصور الأصلية وحجم مصغّر */
 .cat-row{max-width:1160px;margin:10px auto 0;padding:0 12px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .cat-row::-webkit-scrollbar{display:none}
 @media(min-width:900px){.cat-row{padding:0 24px}}
-.cat-card{flex:0 0 64%;max-width:230px;scroll-snap-align:start;border-radius:14px;padding:11px 12px;position:relative;overflow:hidden;min-height:108px;display:flex;flex-direction:column;justify-content:space-between;background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 12px rgba(24,24,27,.04);transition:transform .2s ease,border-color .2s ease}
-@media(min-width:768px){.cat-card{flex:1 1 0;max-width:none;min-height:114px}}
-.cat-card:hover{transform:translateY(-2px);border-color:#CFC9BE}
-.cat-card .cat-cover{display:none}
-.cat-card h3{font-size:13.5px;font-weight:800;line-height:1.25;color:var(--ink)}
-.cat-card p{font-size:11px;color:var(--muted);margin-top:2px;font-weight:500;line-height:1.3}
-.cat-card .btn{margin-top:8px;background:var(--surface-2);color:var(--ink);border:1px solid var(--line);padding:4px 10px;border-radius:999px;font-size:10.5px;font-weight:800;width:fit-content;display:inline-flex;align-items:center;gap:4px}
+.cat-card{flex:0 0 66%;max-width:240px;scroll-snap-align:start;border-radius:16px;padding:12px;position:relative;overflow:hidden;min-height:132px;display:flex;flex-direction:column;justify-content:flex-end;background:#18181B;color:#fff;border:1px solid var(--line);box-shadow:0 6px 16px rgba(24,24,27,.12)}
+@media(min-width:768px){.cat-card{flex:1 1 0;max-width:none;min-height:142px}}
+.cat-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.12) 0%,rgba(15,23,42,.78) 100%);z-index:1}
+.cat-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.cat-card > *:not(.cat-cover){position:relative;z-index:2}
+.cat-card h3{font-size:14px;font-weight:900;line-height:1.25;color:#fff}
+.cat-card p{font-size:10.5px;color:rgba(255,255,255,.92);margin-top:2px;font-weight:600;line-height:1.3}
+.cat-card .btn{margin-top:7px;background:#fff;color:#18181B;border:none;padding:4px 10px;border-radius:999px;font-size:10.5px;font-weight:800;width:fit-content;display:inline-flex;align-items:center;gap:4px}
 .cat-card .btn svg{width:10px;height:10px;fill:currentColor}
-
-.cat-card[data-cat="ادوات AI"]{background:#FFF7F3;border-color:#F0D3C4}
-.cat-card[data-cat="ادوات AI"] .btn{background:var(--claude);color:#fff;border-color:var(--claude)}
-.cat-card[data-cat="قنوات"]{background:#F0F9FF;border-color:#BAE6FD}
-.cat-card[data-cat="قنوات"] .btn{background:var(--channels);color:#fff;border-color:var(--channels)}
-.cat-card[data-cat="العاب"]{background:#FAF5FF;border-color:#E9D5FF}
-.cat-card[data-cat="العاب"] .btn{background:var(--games);color:#fff;border-color:var(--games)}
-
-.cat-card-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
-.cat-brand-icon{width:24px;height:24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;background:#FDECE4;color:var(--claude);flex-shrink:0}
-.cat-brand-icon svg{width:15px;height:15px;fill:currentColor}
-.cat-sub-en{font-size:10px;font-weight:700;color:var(--claude);letter-spacing:.3px;direction:ltr}
+.cat-card[data-cat="ادوات AI"] .btn{background:var(--claude);color:#fff}
+.cat-card[data-cat="قنوات"] .btn{background:var(--channels);color:#fff}
+.cat-card[data-cat="العاب"] .btn{background:var(--games);color:#fff}
+.cat-card-head{display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.cat-brand-icon{width:22px;height:22px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;background:rgba(217,119,87,.95);color:#fff;flex-shrink:0}
+.cat-brand-icon svg{width:13px;height:13px;fill:currentColor}
+.cat-sub-en{font-size:10.5px;font-weight:800;color:#FFD6C4;letter-spacing:.3px;direction:ltr}
 
 /* قسم الباقات */
 .plans{padding:16px 12px 26px;max-width:1180px;margin:0 auto}
@@ -127,8 +123,8 @@ header,.cat-row,.marquee-sec,.plans,.faq,footer{position:relative;z-index:1}
 @media(min-width:1080px){.grid{grid-template-columns:repeat(4,1fr);gap:14px}}
 
 .card-wrap{position:relative;border-radius:16px;padding:0;background:none;height:100%}
-.card{position:relative;display:flex;flex-direction:column;border-radius:16px;padding:14px;overflow:visible;background:var(--surface);color:var(--ink);min-height:auto;height:100%;border:1px solid var(--line);box-shadow:0 4px 14px rgba(24,24,27,.04);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
-.card:hover{transform:translateY(-2px);border-color:#CFC9BE;box-shadow:0 10px 24px rgba(24,24,27,.07)}
+.card{position:relative;display:flex;flex-direction:column;border-radius:16px;padding:14px;background:var(--surface);color:var(--ink);min-height:auto;height:100%;border:1px solid var(--line);box-shadow:0 4px 14px rgba(24,24,27,.04);transition:border-color .2s ease,box-shadow .2s ease}
+.card:hover{border-color:#CFC9BE;box-shadow:0 10px 24px rgba(24,24,27,.07)}
 .card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:9px;margin-top:0}
 .icon{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;overflow:hidden;flex-shrink:0;background:var(--surface-2);color:var(--ink);font-size:17px;font-weight:900;position:relative;border:1px solid var(--line)}
 .icon img{width:100%;height:100%;object-fit:cover;display:block}
@@ -159,56 +155,73 @@ header,.cat-row,.marquee-sec,.plans,.faq,footer{position:relative;z-index:1}
 .features li{display:flex;gap:5px;align-items:flex-start;line-height:1.35}
 .features li svg{width:11px;height:11px;fill:var(--cat-color);flex-shrink:0;margin-top:2px}
 
-/* البوب أب (Drawer) مصغّر ومتوسط في المنتصف تماماً */
+/* البوب أب (Drawer) يظهر في نص الشاشة فوق الكل زي الصورة التانية */
 .plan-drawer{
-  position:fixed;inset:0;z-index:1000;
-  background:rgba(15,23,42,.52);backdrop-filter:blur(3px);
-  display:none;align-items:center;justify-content:center;
+  position:fixed !important;
+  inset:0 !important;
+  z-index:9999 !important;
+  background:rgba(15,23,42,.55);
+  backdrop-filter:blur(3px);
+  display:none;
+  align-items:center;
+  justify-content:center;
   padding:16px;
 }
-.card.open .plan-drawer{display:flex}
+.card.open .plan-drawer{display:flex !important}
 .plan-drawer-inner{
-  width:100%;max-width:336px;
-  max-height:82dvh;max-height:82vh;
-  overflow-y:auto;margin:auto;
-  animation:popUp .2s ease;
-  scrollbar-width:thin;
+  width:100%;
+  max-width:340px;
+  max-height:84dvh;
+  max-height:84vh;
+  overflow-y:auto;
+  margin:auto;
+  animation:popUp .18s ease;
 }
 @keyframes popUp{from{transform:translateY(8px) scale(.96);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
 .drawer-plan-card{
-  width:100%;border-radius:16px;padding:13px 12px;display:flex;flex-direction:column;gap:9px;
-  background:var(--bg);border:1.5px solid var(--cat-border);color:var(--ink);
-  box-shadow:0 18px 42px rgba(0,0,0,.24);
-  --d-accent:var(--cat-color);--d-soft:var(--cat-soft);--d-border:var(--cat-border);--d-muted:var(--muted);
+  width:100%;
+  border-radius:18px;
+  padding:15px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  background:var(--surface);
+  border:1.5px solid var(--cat-border);
+  color:var(--ink);
+  box-shadow:0 22px 50px rgba(0,0,0,.28);
+  --d-accent:var(--cat-color);
+  --d-soft:var(--cat-soft);
+  --d-border:var(--cat-border);
+  --d-muted:var(--muted);
 }
 .drawer-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .drawer-brand-left{display:flex;align-items:center;gap:8px;min-width:0}
-.drawer-db-img{width:32px;height:32px;border-radius:9px;overflow:hidden;border:1px solid var(--d-border);background:#fff;flex-shrink:0;display:grid;place-items:center}
+.drawer-db-img{width:34px;height:34px;border-radius:9px;overflow:hidden;border:1px solid var(--d-border);background:#fff;flex-shrink:0;display:grid;place-items:center}
 .drawer-db-img img{width:100%;height:100%;object-fit:cover;display:block}
-.drawer-title{font-size:15px;font-weight:900;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drawer-title{font-size:16px;font-weight:900;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .drawer-billing{display:flex;flex-direction:row;gap:5px;flex-shrink:0}
-.drawer-billing-opt{display:flex;align-items:center;gap:3px;cursor:pointer;background:var(--surface);border:1px solid var(--line);padding:3px 6px;border-radius:7px}
+.drawer-billing-opt{display:flex;align-items:center;gap:4px;cursor:pointer;background:var(--bg);border:1px solid var(--line);padding:4px 7px;border-radius:8px}
 .drawer-billing-opt.active{border-color:var(--d-accent);background:var(--d-soft)}
-.drawer-billing-box{width:11px;height:11px;border:1.5px solid var(--d-accent);border-radius:3px;background:#fff;display:grid;place-items:center}
+.drawer-billing-box{width:12px;height:12px;border:1.5px solid var(--d-accent);border-radius:3px;background:#fff;display:grid;place-items:center}
 .drawer-billing-box.checked{background:var(--d-accent);color:#fff}
-.drawer-billing-box svg{width:7px;height:7px;fill:#fff}
-.drawer-billing-label{font-size:10px;font-weight:800;color:var(--d-accent)}
-.drawer-sub{line-height:1.3}
-.drawer-sub b{display:block;font-size:11.5px}
-.drawer-sub span{font-size:10.5px;color:var(--d-muted)}
-.drawer-cta-btn{width:100%;border:none;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:800;background:var(--d-accent);color:#fff;display:flex;justify-content:center;align-items:center;gap:5px}
-.drawer-cta-btn svg{width:11px;height:11px;fill:currentColor}
-.drawer-radio-list{display:flex;flex-direction:column;gap:5px}
-.drawer-radio-row{display:flex;align-items:center;justify-content:space-between;padding:7px 9px;border-radius:9px;cursor:pointer;background:var(--surface);border:1px solid var(--line);color:var(--ink);gap:6px}
+.drawer-billing-box svg{width:8px;height:8px;fill:#fff}
+.drawer-billing-label{font-size:10.5px;font-weight:800;color:var(--d-accent)}
+.drawer-sub{line-height:1.35}
+.drawer-sub b{display:block;font-size:12px}
+.drawer-sub span{font-size:11px;color:var(--d-muted)}
+.drawer-cta-btn{width:100%;border:none;border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:800;background:var(--d-accent);color:#fff;display:flex;justify-content:center;align-items:center;gap:5px}
+.drawer-cta-btn svg{width:12px;height:12px;fill:currentColor}
+.drawer-radio-list{display:flex;flex-direction:column;gap:6px}
+.drawer-radio-row{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:10px;cursor:pointer;background:var(--bg);border:1px solid var(--line);color:var(--ink);gap:8px}
 .drawer-radio-row.checked{background:var(--d-soft);border-color:var(--d-accent)}
-.drawer-plan-label{font-size:11px;font-weight:800;flex:1;line-height:1.25}
+.drawer-plan-label{font-size:11.5px;font-weight:800;flex:1;line-height:1.25}
 .drawer-prices{display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0}
-.drawer-usd{font-size:11.5px;font-weight:900;color:var(--d-accent);direction:ltr}
-.drawer-egp{font-size:9.5px;color:var(--d-muted)}
-.drawer-circle-check{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;border:1.8px solid var(--d-accent);background:#fff;color:var(--d-accent);flex-shrink:0}
+.drawer-usd{font-size:12px;font-weight:900;color:var(--d-accent);direction:ltr}
+.drawer-egp{font-size:10px;color:var(--d-muted)}
+.drawer-circle-check{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;border:1.8px solid var(--d-accent);background:#fff;color:var(--d-accent);flex-shrink:0}
 .drawer-circle-check svg{width:9px;height:9px;fill:#fff}
 .drawer-radio-row.checked .drawer-circle-check{background:var(--d-accent);color:#fff}
-.drawer-close{width:100%;border:none;background:transparent;padding:4px;font-size:11px;font-weight:800;color:var(--d-muted);cursor:pointer}
+.drawer-close{width:100%;border:none;background:transparent;padding:5px;font-size:11.5px;font-weight:800;color:var(--d-muted);cursor:pointer}
 
 .selected-msg{margin-top:12px;text-align:center;color:var(--muted);font-size:12px;min-height:18px}
 
@@ -249,13 +262,9 @@ body.dark-mode .logo-mark{background:#E35A92;color:#fff}
 body.dark-mode .cart-icon{background:#E35A92;color:#fff}
 body.dark-mode .toggle button.active{background:#E35A92;color:#fff}
 body.dark-mode .sub-btn{background:#E35A92;color:#fff}
-body.dark-mode .cat-card[data-cat="ادوات AI"]{background:#2A1520;border-color:#5A2B43}
-body.dark-mode .cat-card[data-cat="ادوات AI"] .btn{background:#E35A92;border-color:#E35A92}
-body.dark-mode .cat-card[data-cat="قنوات"]{background:#12263A;border-color:#1E4976}
-body.dark-mode .cat-card[data-cat="قنوات"] .btn{background:#0284C7;border-color:#0284C7}
-body.dark-mode .cat-card[data-cat="العاب"]{background:#2A173B;border-color:#582C7A}
-body.dark-mode .cat-card[data-cat="العاب"] .btn{background:#A855F7;border-color:#A855F7}
-body.dark-mode .cat-brand-icon{background:#3A1D2C;color:#FF9ECA}
+body.dark-mode .cat-card[data-cat="ادوات AI"] .btn{background:#E35A92}
+body.dark-mode .cat-card[data-cat="قنوات"] .btn{background:#0284C7}
+body.dark-mode .cat-card[data-cat="العاب"] .btn{background:#A855F7}
 
 @media(max-width:768px){
   .top-nav{padding:7px 3.5%;gap:6px}
@@ -265,8 +274,8 @@ body.dark-mode .cat-brand-icon{background:#3A1D2C;color:#FF9ECA}
   .cart-icon{width:28px;height:28px}
   .wa-widget{bottom:12px;left:12px}
   .wa-panel{width:232px}
-  .plan-drawer{padding:12px}
-  .plan-drawer-inner{max-width:316px;max-height:80dvh;max-height:80vh}
+  .plan-drawer{padding:14px}
+  .plan-drawer-inner{max-width:324px;max-height:82dvh;max-height:82vh}
 }
 </style>
 </head>
@@ -299,27 +308,34 @@ body.dark-mode .cat-brand-icon{background:#3A1D2C;color:#FF9ECA}
 </header>
 <div class="cat-row">
   <a href="fol2.html?category=قنوات" class="cat-card ch" data-cat="قنوات">
+    <img src="Go.jpg" class="cat-cover" alt="اشتراكات القنوات">
     <div><h3>اشتراكات القنوات</h3><p>beIN Sport وكل القنوات</p></div>
     <span class="btn">تجديد TV <svg><use href="#svg-arrow"/></svg></span>
   </a>
   <a href="fol2.html?category=ادوات AI" class="cat-card ai" data-cat="ادوات AI">
+    <img src="Gat.jpg" class="cat-cover" alt="أدوات AI">
     <div>
-      <div class="cat-brand-icon"><svg><use href="#svg-claude"/></svg></div>
+      <div class="cat-card-head">
+        <span class="cat-brand-icon"><svg><use href="#svg-claude"/></svg></span>
+        <span class="cat-sub-en">AI Tools</span>
+      </div>
       <h3>أدوات AI</h3>
-      <span class="cat-sub-en">AI Tools</span>
       <p>القوة اللي تخليك تنجز أسرع</p>
     </div>
     <span class="btn">تصفح AI Tools <svg><use href="#svg-arrow"/></svg></span>
   </a>
   <a href="https://wa.me/201064702260?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B4%D8%AD%D9%86%20%D9%84%D8%AC%D9%85%D9%8A%D8%B9%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A7%D8%AA" target="_blank" rel="noopener noreferrer" class="cat-card eg">
+    <img src="Pic.jpg" class="cat-cover" alt="شحن لجميع المحافظات">
     <div><h3>شحن المحافظات</h3><p>خدمات كل محافظات مصر</p></div>
     <span class="btn">تصفح الخدمات <svg><use href="#svg-arrow"/></svg></span>
   </a>
   <a href="fol2.html?category=العاب" class="cat-card gm" data-cat="العاب">
+    <img src="Gg.jpg" class="cat-cover" alt="شحن الألعاب">
     <div><h3>شحن الألعاب</h3><p>PUBG - Free Fire وتفعيل فوري</p></div>
     <span class="btn">شحن الألعاب <svg><use href="#svg-arrow"/></svg></span>
   </a>
   <a href="https://wa.me/201064702260?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D9%88%D8%A8%D8%A7%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener noreferrer" class="cat-card sv">
+    <img src="Hostg.jpg" class="cat-cover" alt="خدمات وباقات">
     <div><h3>خدمات وباقات</h3><p>باقات مرنة بدون التزام</p></div>
     <span class="btn">تصفح الباقات <svg><use href="#svg-arrow"/></svg></span>
   </a>
