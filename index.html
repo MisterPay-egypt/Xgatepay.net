@@ -2,1026 +2,269 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>XGatePay - بوابة دفع رقمية</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sahlapay - بوابة دفع رقمية</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-* {margin:0; padding:0; box-sizing:border-box; font-family:'Cairo', 'Segoe UI', Tahoma, sans-serif;}
-body {background:#D44B83; color:#fff; overflow-x:hidden; transition:background 0.25s ease, color 0.25s ease;}
-
-/* الهيدر الأبيض */
-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:10px 5%;
-  background:#FFFFFF;
-  color:#7D2248;
-  border-bottom:1px solid #F2D2E0;
-  box-shadow:0 4px 16px rgba(110,20,58,0.1);
-  position:sticky;
-  top:0;
-  z-index:50;
-  gap:10px;
-}
-.logo {display:inline-flex; align-items:baseline; gap:4px; font-size:18px; font-weight:900; color:#7D2248; letter-spacing:-0.3px; flex-shrink:0; position:relative;}
-.logo-mark {
-  background:none;
-  border:none;
-  box-shadow:none;
-  padding:0;
-  color:#B33468;
-  font-size:10.5px;
-  font-weight:900;
-  letter-spacing:0.8px;
-  line-height:1;
-  transform:translateY(-6px);
-  display:inline-block;
-}
-nav {display:flex; gap:22px; font-size:14px; font-weight:700;}
-nav a {color:#6E1D3F; text-decoration:none; transition:color 0.2s; white-space:nowrap;}
-nav a:hover {color:#D44B83;}
-
-.header-actions {display:flex; align-items:center; gap:6px; flex-shrink:0;}
-.btn-top {
-  background:#FFF0F6;
-  color:#7D2248;
-  height:30px;
-  padding:0 9px;
-  border-radius:16px;
-  font-weight:700;
-  font-size:11px;
-  border:1px solid #F2C2D6;
-  cursor:pointer;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:4px;
-  transition:all 0.2s ease;
-  white-space:nowrap;
-  line-height:1;
-}
-.btn-top:hover {background:#FFE0ED; border-color:#D44B83;}
-.btn-top svg {width:13px; height:13px; flex-shrink:0;}
-
-.lang-btn {
-  padding:0 8px;
-  gap:4px;
-  font-weight:800;
-  letter-spacing:0.3px;
-}
-.lang-code {font-size:10px; font-weight:900; line-height:1;}
-
-.cart-icon {
-  background:#B33468;
-  color:#fff;
-  width:30px;
-  height:30px;
-  border-radius:50%;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  user-select:none;
-  cursor:pointer;
-  transition:transform 0.2s ease;
-  flex-shrink:0;
-}
-.cart-icon:hover {transform:scale(1.06);}
-.cart-icon svg {width:14px; height:14px;}
-
-/* رفع القسم الرئيسي للأعلى */
-.hero {text-align:center; padding:22px 5% 6px;}
-.hero .badge {
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  background:rgba(255,255,255,.18);
-  border:1px solid rgba(255,255,255,.32);
-  padding:7px 16px;
-  border-radius:30px;
-  font-size:13px;
-  font-weight:700;
-  color:#FFFFFF;
-  line-height:1.4;
-}
-.hero .badge svg {width:15px; height:15px; flex-shrink:0;}
-.hero h1 {font-size:32px; line-height:1.3; margin:10px 0 8px; font-weight:900; color:#FFFFFF;}
-.hero h1 b {color:#FFE89E;}
-.hero p {color:#FFEBF3; max-width:650px; margin:0 auto 12px; line-height:1.75; font-size:14px; padding:0 6px;}
-
-.showcase {position:relative; display:flex; justify-content:center; align-items:flex-end; margin-top:20px; padding-bottom:40px;}
-.laptop {width:68%; max-width:760px; background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 30px 60px rgba(95,15,48,.35); position:relative; z-index:2; transition:box-shadow 0.25s ease;}
-.laptop-top {background:#FCE6F0; padding:14px; display:flex; gap:8px; align-items:center;}
-.dot {width:10px; height:10px; border-radius:50%; background:#FF5F57;}
-.dot:nth-child(2){background:#FEBC2E;} .dot:nth-child(3){background:#28C840;}
-.search {
-  background:#fff;
-  flex:1;
-  border-radius:20px;
-  padding:6px 14px;
-  font-size:12px;
-  color:#555;
-  margin-right:10px;
-  direction:ltr;
-  text-align:left;
-  min-height:32px;
-  display:flex;
-  align-items:center;
-  gap:6px;
-  font-weight:600;
-  cursor:text;
-  border:1px solid transparent;
-  transition:border-color 0.2s, box-shadow 0.2s;
-}
-.search svg {width:14px; height:14px; color:#28C840; flex-shrink:0;}
-.search.is-editing {
-  border-color:#C63E76;
-  box-shadow:0 0 0 3px rgba(198,62,118,0.16);
-}
-.search-input {
-  border:none;
-  outline:none;
-  background:transparent;
-  width:100%;
-  font-size:12px;
-  font-weight:600;
-  color:#222;
-  direction:ltr;
-  text-align:left;
-  display:none;
-}
-.cursor-blink {display:inline-block; width:1.5px; height:13px; background:#C63E76; animation:blink 0.75s infinite;}
-@keyframes blink {0%, 49% {opacity:1;} 50%, 100% {opacity:0;}}
-
-.laptop-body {display:flex; padding:24px; gap:20px; color:#222; text-align:right; align-items:center;}
-html[dir="ltr"] .laptop-body {text-align:left;}
-.laptop-body .text {flex:0 0 38%; display:flex; flex-direction:column; justify-content:center;}
-.laptop-body h3 {font-size:24px; line-height:1.4; margin-bottom:0; transition:opacity 0.3s ease;}
-.laptop-body h3 span {color:#C63E76;}
-.laptop-body .img-box {flex:1; height:240px; border-radius:14px; overflow:hidden; flex-shrink:0; position:relative; background:#fdf1f6;}
-.laptop-body .img-box img.naga-slide {width:100%; height:100%; object-fit:cover; display:block; transition:opacity 0.35s ease;}
-
-.phone {width:180px; background:#fff; border-radius:26px; padding:10px; color:#222; position:absolute; left:8%; bottom:0; z-index:3; box-shadow:0 20px 40px rgba(95,15,48,.34); transform:rotate(-3deg);}
-.phone img {width:100%; border-radius:18px; height:130px; object-fit:cover;}
-.phone h4 {font-size:13.5px; margin:8px 0 4px; display:flex; align-items:center; gap:5px;}
-.phone h4 svg {width:15px; height:15px; color:#22C55E; flex-shrink:0;}
-.phone p {font-size:11px; color:#777; line-height:1.5;}
-.phone .row {display:flex; gap:6px; margin-top:8px;}
-.phone .row div {flex:1; background:#FCE6F0; padding:8px 4px; border-radius:12px; text-align:center; font-size:10.5px; font-weight:700; display:flex; flex-direction:column; align-items:center; gap:3px;}
-.phone .row div svg {width:14px; height:14px; color:#C63E76;}
-
-.card-small {position:absolute; right:6%; bottom:20px; background:#fff; color:#222; width:210px; border-radius:16px; padding:14px; z-index:3; box-shadow:0 20px 40px rgba(95,15,48,.3);}
-.card-small .head {display:flex; justify-content:space-between; font-size:12px; font-weight:800;}
-.card-small .bars div {height:8px; background:#eee; border-radius:10px; margin-top:8px; overflow:hidden;}
-.card-small .bars div i {display:block; height:100%; background:#C63E76; width:70%;}
-.card-small .bars div:nth-child(2) i{width:45%; background:#F4A4C5;}
-.card-small .bars div:nth-child(3) i{width:85%;}
-.cards-section {padding:20px 5% 50px; background:#D44B83; transition:background 0.25s ease;}
-.cards-title {font-size:24px; font-weight:900; margin-bottom:18px; text-align:right; margin-top:35px; color:#FFFFFF;}
-html[dir="ltr"] .cards-title {text-align:left;}
-.cards-title span {color:#FFE89E;}
-.cards-title small {color:#FFEBF3; font-size:18px; font-weight:600;}
-.cards-title:first-child{margin-top:0;}
-.cards-scroll {display:flex; gap:16px; overflow-x:auto; padding-bottom:10px; scroll-snap-type:x mandatory;}
-.cards-scroll::-webkit-scrollbar{display:none;}
-.apple-card {min-width:280px; max-width:300px; background:#fff; color:#111; border-radius:22px; padding:20px; scroll-snap-align:start; flex-shrink:0; display:flex; flex-direction:column; cursor:pointer;}
-.apple-card .top {display:flex; justify-content:space-between; align-items:center; min-height:52px;}
-.apple-card .new {color:#B6441C; font-size:11px; font-weight:800;}
-.apple-card .icon {width:52px; height:52px; min-width:52px; min-height:52px; border-radius:14px; background:#F5F5F5; padding:0; object-fit:cover; object-position:center; border:1px solid #eee; display:block; flex-shrink:0;}
-.apple-card h3 {font-size:19px; line-height:1.4; margin:10px 0 12px; font-weight:800;}
-.apple-card img.main {width:100%; height:200px; object-fit:cover; border-radius:16px; margin-bottom:12px; background:#f2f2f2;}
-.apple-card .dots {display:flex; gap:5px; justify-content:center; margin-bottom:12px;}
-.apple-card .dots i {width:9px; height:9px; border-radius:50%; background:#ccc; display:block;}
-.apple-card .dots i:first-child{background:#C63E76;}
-.apple-card p {font-size:12px; color:#555; line-height:1.6;}
-.apple-card .price-row {display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:12px;}
-.apple-card .price {font-size:13px; font-weight:700;}
-.apple-card .buy {background:#0071E3; color:#fff; border:none; padding:7px 16px; border-radius:20px; font-weight:700; cursor:pointer;}
-.apple-card .buy.red{background:#E60023;}
-
-/* الفوتر في نهاية الصفحة */
-footer {
-  background:#8C224E;
-  color:#FFEBF3;
-  padding:42px 5% 24px;
-  border-top:1px solid rgba(255,255,255,0.18);
-  transition:background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-}
-.footer-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
-  gap:28px;
-  margin-bottom:28px;
-}
-.footer-col h4 {
-  font-size:16px;
-  font-weight:800;
-  color:#FFE89E;
-  margin-bottom:12px;
-}
-.footer-col p, .footer-col li {
-  font-size:13px;
-  line-height:1.8;
-  color:#FFEBF3;
-  list-style:none;
-}
-.footer-col a {
-  color:#FFEBF3;
-  text-decoration:none;
-  transition:color 0.2s;
-}
-.footer-col a:hover {color:#FFE89E;}
-.footer-badges {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:10px;
-}
-.footer-badge {
-  background:rgba(255,255,255,0.14);
-  border:1px solid rgba(255,255,255,0.24);
-  padding:5px 11px;
-  border-radius:12px;
-  font-size:11.5px;
-  font-weight:700;
-  color:#FFFFFF;
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-}
-.footer-badge svg {width:13px; height:13px;}
-
-.footer-platforms {
-  border-top:1px solid rgba(255,255,255,0.14);
-  padding:18px 0;
-  margin-bottom:16px;
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:space-between;
-  align-items:center;
-  gap:14px;
-}
-.footer-platforms-label {
-  font-size:13.5px;
-  font-weight:800;
-  color:#FFE89E;
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-}
-.platforms-list {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-}
-.platform-link {
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  padding:6px 12px;
-  border-radius:999px;
-  background:rgba(255,255,255,0.12);
-  border:1px solid rgba(255,255,255,0.22);
-  color:#FFFFFF;
-  text-decoration:none;
-  font-size:12px;
-  font-weight:700;
-  transition:background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
-}
-.platform-link:hover {
-  background:rgba(255,255,255,0.22);
-  border-color:#FFE89E;
-  transform:translateY(-1px);
-  color:#FFE89E;
-}
-.platform-link svg {width:14px; height:14px; flex-shrink:0;}
-
-.footer-bottom {
-  border-top:1px solid rgba(255,255,255,0.16);
-  padding-top:16px;
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  font-size:12.5px;
-  color:#FFD6E7;
-}
-
-/* ويدجت واتساب مصغّر ومقفول افتراضياً */
-.wa-widget {
-  position:fixed;
-  bottom:18px;
-  left:18px;
-  z-index:999;
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  gap:8px;
-  direction:ltr;
-}
-.wa-bar {display:flex; align-items:center; gap:6px;}
-.wa-dismiss {
-  width:19px;
-  height:19px;
-  border-radius:50%;
-  border:none;
-  background:#111827;
-  color:#fff;
-  font-size:11.5px;
-  line-height:1;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  box-shadow:0 3px 8px rgba(0,0,0,0.22);
-}
-.wa-pill {
-  background:#fff;
-  color:#111827;
-  border:1.5px solid #22c55e;
-  box-shadow:0 4px 0 #22c55e, 0 8px 18px rgba(0,0,0,0.16);
-  border-radius:999px;
-  padding:5px 12px;
-  font-size:11.5px;
-  font-weight:700;
-  cursor:pointer;
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-}
-.wa-pill.hidden {display:none;}
-.wa-fab {
-  width:46px;
-  height:46px;
-  border-radius:50%;
-  border:none;
-  background:#22c55e;
-  color:#fff;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  box-shadow:0 8px 20px rgba(34,197,94,0.42);
-  transition:transform 0.2s ease, background 0.2s ease;
-}
-.wa-fab:hover {transform:scale(1.06);}
-.wa-fab svg {width:23px; height:23px; fill:currentColor;}
-.wa-fab.is-open {width:34px; height:34px; box-shadow:0 5px 14px rgba(34,197,94,0.35);}
-.wa-fab.is-open svg {width:17px; height:17px;}
-.wa-panel {
-  width:236px;
-  background:#fff;
-  color:#111827;
-  border:1.5px solid #22c55e;
-  box-shadow:0 6px 0 #22c55e, 0 14px 30px rgba(0,0,0,0.24);
-  border-radius:18px;
-  padding:13px;
-  position:relative;
-  display:none;
-  flex-direction:column;
-  gap:10px;
-  text-align:left;
-}
-.wa-panel.open {display:flex; animation:waFadeIn 0.2s ease;}
-.wa-panel::after {
-  content:"";
-  position:absolute;
-  bottom:-9px;
-  left:13px;
-  width:16px;
-  height:16px;
-  background:#fff;
-  border-right:1.5px solid #22c55e;
-  border-bottom:1.5px solid #22c55e;
-  transform:rotate(45deg);
-}
-.wa-panel-head {display:flex; align-items:center; justify-content:space-between;}
-.wa-panel-badge {
-  width:34px;
-  height:34px;
-  border-radius:50%;
-  border:1.5px solid #111827;
-  background:#fff;
-  color:#22c55e;
-  display:grid;
-  place-items:center;
-}
-.wa-panel-badge svg {width:18px; height:18px; fill:currentColor;}
-.wa-panel-close {
-  background:none;
-  border:none;
-  color:#6b7280;
-  font-size:16px;
-  cursor:pointer;
-  line-height:1;
-  padding:0 4px;
-}
-.wa-panel-title {font-size:14.5px; font-weight:800; line-height:1.3; color:#111827;}
-.wa-panel-cta {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  background:#111827;
-  color:#fff;
-  text-decoration:none;
-  padding:9px 12px;
-  border-radius:11px;
-  font-size:12.5px;
-  font-weight:700;
-  box-shadow:0 3px 0 #22c55e;
-}
-.wa-panel-cta span {display:inline-flex; align-items:center; gap:6px;}
-.wa-panel-cta svg {width:15px; height:15px; fill:#22c55e;}
-.wa-panel-foot {text-align:center; font-size:9.5px; color:#6b7280;}
-@keyframes waFadeIn {
-  from {opacity:0; transform:translateY(8px) scale(0.95);}
-  to {opacity:1; transform:translateY(0) scale(1);}
-}
-
-/* الوضع الليلي */
-body.dark-mode {background:#160B11; color:#F8EEF3;}
-body.dark-mode .cards-section {background:#160B11;}
-body.dark-mode header {background:#FFFFFF; color:#7D2248; border-bottom-color:#F2D2E0; box-shadow:0 4px 16px rgba(0,0,0,0.2);}
-body.dark-mode .logo {color:#7D2248;}
-body.dark-mode nav a {color:#6E1D3F;}
-body.dark-mode .btn-top {background:#FFF0F6; color:#7D2248; border-color:#F2C2D6;}
-body.dark-mode .apple-card {background:#22121A; color:#F8EEF3; border:1px solid #381D2B;}
-body.dark-mode .apple-card p {color:#D4BAC6;}
-body.dark-mode .apple-card .icon {background:#2D1823; border-color:#432333;}
-body.dark-mode .laptop {
-  background:#22121A;
-  color:#FFFFFF;
-  border:1px solid #381D2B;
-  box-shadow:0 20px 45px rgba(0,0,0,0.45);
-}
-body.dark-mode .laptop-body,
-body.dark-mode .laptop-body h3 {color:#FFFFFF;}
-body.dark-mode .phone,
-body.dark-mode .card-small {background:#22121A; color:#F8EEF3; border:1px solid #381D2B;}
-body.dark-mode .laptop-top {background:#2D1722;}
-body.dark-mode .search {background:#190D13; color:#F8EEF3;}
-body.dark-mode .search-input {color:#F8EEF3;}
-body.dark-mode .phone p {color:#C7A9B8;}
-body.dark-mode .phone .row div {background:#2E1723; color:#F8EEF3;}
-body.dark-mode footer {background:#1D0F16; color:#E5C8D6; border-top-color:#381D2B;}
-body.dark-mode .footer-col p,
-body.dark-mode .footer-col li,
-body.dark-mode .footer-col a {color:#E5C8D6;}
-body.dark-mode .footer-badge {background:#2C1621; border-color:#472436; color:#F8EEF3;}
-body.dark-mode .footer-platforms {border-top-color:#381D2B;}
-body.dark-mode .platform-link {background:#2C1621; border-color:#472436; color:#F8EEF3;}
-body.dark-mode .platform-link:hover {border-color:#FFE89E; color:#FFE89E;}
-body.dark-mode .footer-bottom {border-top-color:#381D2B; color:#C5A5B5;}
-
-@media(max-width:768px){
-  header {padding:9px 3.5%; gap:6px;}
-  .logo {font-size:15px; gap:2px;}
-  .logo-mark {font-size:9px; transform:translateY(-5px);}
-  .header-actions {gap:5px;}
-  .btn-top {height:27px; padding:0 7px; font-size:10px; gap:3px;}
-  .btn-top svg {width:12px; height:12px;}
-  .cart-icon {width:27px; height:27px;}
-  .cart-icon svg {width:13px; height:13px;}
-  nav {display:none !important;}
-  .hero {padding:18px 5% 6px;}
-  .hero .badge {font-size:12px; padding:6px 14px;}
-  .hero h1 {font-size:24px; line-height:1.38; margin:10px 0 8px;}
-  .hero p {font-size:12.5px; line-height:1.7; margin-bottom:10px; max-width:96%;}
-  .showcase {margin-top:14px;}
-  .laptop{width:92%;}
-  .phone{display:none;}
-  .card-small{display:none;}
-  .apple-card{min-width:250px;}
-  .laptop-body{flex-direction:column; padding:16px; gap:12px;}
-  .laptop-body .text{flex:none; width:100%;}
-  .laptop-body .img-box{width:100%; flex:none; height:230px;}
-  .wa-widget {bottom:14px; left:14px;}
-  .wa-fab {width:42px; height:42px;}
-  .wa-fab svg {width:21px; height:21px;}
-  .wa-panel {width:216px;}
-}
+:root{--pink:#D44B83;--pink-dark:#8C224E;--ink:#7D2248;--yellow:#FFE89E;--radius:22px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{background:var(--pink);color:#fff;overflow-x:hidden;transition:background .25s}
+body.dark{background:#160B11}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 5%;color:var(--ink);position:sticky;top:0;z-index:60;
+background:
+ radial-gradient(220px 70px at 12% -20%,rgba(255,214,64,.55),transparent 70%),
+ radial-gradient(260px 80px at 88% -30%,rgba(255,193,7,.45),transparent 70%),
+ radial-gradient(180px 60px at 50% 130%,rgba(255,232,158,.5),transparent 70%),
+ linear-gradient(180deg,#fffdf4,#fff);
+backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,193,7,.45);
+box-shadow:0 6px 22px rgba(255,193,7,.22),0 4px 16px rgba(110,20,58,.10)}
+.logo{font-size:18px;font-weight:900;white-space:nowrap;text-shadow:0 0 14px rgba(255,214,64,.65)}
+nav{display:flex;gap:22px;font-size:14px;font-weight:700}
+nav a{color:#6E1D3F;text-decoration:none}nav a:hover{color:var(--pink)}
+.actions{display:flex;gap:6px;align-items:center}
+.btn{background:rgba(255,248,220,.85);color:var(--ink);height:30px;padding:0 10px;border-radius:16px;font-weight:700;font-size:11px;border:1px solid rgba(255,193,7,.55);box-shadow:0 0 12px rgba(255,214,64,.35);cursor:pointer;font-family:inherit;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.btn svg,.cart svg{width:14px;height:14px;flex-shrink:0}
+#themeIcon{display:inline-flex}
+.cart{background:#B33468;color:#fff;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;cursor:pointer;box-shadow:0 0 0 3px rgba(255,214,64,.45),0 0 16px rgba(255,193,7,.55)}
+.hero{position:relative;z-index:5;height:62svh;min-height:470px;max-height:620px;overflow:visible;text-align:center}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease}
+.slide.active{opacity:1}
+.content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 20px 70px}
+#title{font-size:31px;line-height:1.5;min-height:96px;margin-top:16px;transition:opacity .35s;text-shadow:0 3px 15px #000}
+#title span{color:var(--yellow)}
+.search-wrap{position:relative;width:100%;max-width:380px;margin-top:14px;z-index:30}
+.search{width:100%;background:rgba(255,255,255,.28);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.6);border-radius:60px;padding:4px;display:flex;align-items:center;direction:ltr}
+.search button{background:#000;color:#fff;border:0;border-radius:50px;padding:8px 18px;font-family:inherit;font-size:13px;font-weight:900;cursor:pointer}
+.box{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:700;cursor:text;min-height:34px}
+.box svg{width:14px;height:14px;color:#28C840;flex-shrink:0}
+.search input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:14px;text-align:center;display:none;font-family:inherit;min-width:0}
+.search input::placeholder{color:#fff}
+.cursor{width:2px;height:15px;background:#fff;animation:blink .75s infinite}
+@keyframes blink{50%{opacity:0}}
+.suggestions{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;max-height:248px;overflow-y:auto;background:#fff;color:#111;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.28);text-align:right;direction:rtl;z-index:40}
+.suggestions.show{display:block}
+.suggestion-item{width:100%;border:0;background:#fff;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:right;cursor:pointer;border-bottom:1px solid #f3e3ec;font-family:inherit}
+.suggestion-item:last-child{border-bottom:0}
+.suggestion-item:hover,.suggestion-item.active{background:#FFF0F6}
+.suggestion-main{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800}
+.suggestion-main svg{width:15px;height:15px;color:var(--pink);flex-shrink:0}
+.suggestion-main>span:last-child{unicode-bidi:isolate}
+.suggestion-main mark{background:#FFE3EF;color:#B33468;padding:0 3px;border-radius:4px;font-weight:900}
+.suggestion-tag{font-size:11px;font-weight:800;color:#B33468;background:#FFF0F6;border:1px solid #F2C2D6;padding:2px 8px;border-radius:999px;flex-shrink:0}
+.suggestion-empty{padding:12px 14px;font-size:13px;font-weight:700;color:#888;text-align:center}
+.sub{position:absolute;bottom:42px;left:50%;transform:translateX(-50%);width:92%;max-width:520px;margin:0;font-size:13.5px;font-weight:700;line-height:1.7;text-shadow:0 2px 12px #000}
+.dots{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:7px}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer;transition:.3s}
+.dots i.active{background:#fff;width:26px;border-radius:20px}
+.cards-section{padding:15px 5% 50px;position:relative;z-index:1}
+.cards-title{font-size:24px;font-weight:900;margin:35px 0 18px}
+.cards-title span{color:var(--yellow)}.cards-title small{font-size:17px;color:#FFEBF3}
+.row{display:flex;gap:16px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.row::-webkit-scrollbar{display:none}
+.card{min-width:280px;max-width:300px;background:#fff;color:#111;border-radius:var(--radius);padding:20px;scroll-snap-align:start;display:flex;flex-direction:column;cursor:pointer}
+body.dark .card{background:#22121A;color:#F8EEF3}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:52px}
+.new{color:#B6441C;font-size:11px;font-weight:800}
+.icon{width:52px;height:52px;border-radius:14px;object-fit:cover;background:#f5f5f5}
+.card h3{font-size:19px;margin:10px 0 12px;line-height:1.4}
+.main{width:100%;height:200px;object-fit:cover;border-radius:16px;margin-bottom:12px;background:#f2f2f2}
+.cdots{display:flex;gap:5px;justify-content:center;margin-bottom:12px}
+.cdots i{width:9px;height:9px;border-radius:50%;background:#ccc}.cdots i:first-child{background:#C63E76}
+.card p{font-size:12px;color:#888;line-height:1.6}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px}
+.price{font-size:13px;font-weight:700}
+.buy{background:#0071E3;color:#fff;border:0;padding:7px 16px;border-radius:20px;font-weight:700;cursor:pointer;font-family:inherit}
+.buy.red{background:#E60023}
+footer{background:var(--pink-dark);color:#FFEBF3;padding:42px 5% 24px}
+body.dark footer{background:#1D0F16}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-bottom:22px}
+footer h4{color:var(--yellow);margin-bottom:12px;font-size:19px}
+footer p,footer li{font-size:14px;line-height:1.9;list-style:none}
+footer a{color:#FFEBF3;text-decoration:none}
+.feats{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.feat{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);padding:9px 15px;border-radius:14px;font-size:13.5px;font-weight:700}
+.feat svg{width:16px;height:16px;color:var(--yellow);flex-shrink:0}
+.platforms-wrap{border-top:1px solid rgba(255,255,255,.15);padding:20px 0 6px}
+.platforms-title{display:flex;align-items:center;gap:8px;color:var(--yellow);font-size:18px;font-weight:900;margin-bottom:15px}
+.platforms-title svg{width:19px;height:19px}
+.platforms{display:flex;gap:9px;flex-wrap:wrap}
+.platforms a{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);padding:10px 18px;border-radius:99px;font-size:13.5px;font-weight:700;direction:ltr}
+.platforms a svg{width:16px;height:16px;fill:currentColor;flex-shrink:0}
+.fbottom{border-top:1px solid rgba(255,255,255,.16);margin-top:20px;padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px}
+.wa-widget{position:fixed;bottom:18px;left:18px;z-index:999;display:flex;flex-direction:column;align-items:flex-start;gap:8px;direction:ltr}
+.wa-bar{display:flex;align-items:center;gap:6px}
+.wa-dismiss{width:19px;height:19px;border-radius:50%;border:0;background:#111827;color:#fff;font-size:11px;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.22)}
+.wa-pill{background:#fff;color:#111827;border:1.5px solid #22c55e;box-shadow:0 4px 0 #22c55e,0 8px 18px rgba(0,0,0,.16);border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.wa-pill.hidden{display:none}
+.wa-fab{width:46px;height:46px;border-radius:50%;border:0;background:#22c55e;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(34,197,94,.42);transition:.2s}
+.wa-fab:hover{transform:scale(1.06)}
+.wa-fab svg{width:23px;height:23px;fill:currentColor}
+.wa-fab.open{width:34px;height:34px}.wa-fab.open svg{width:17px;height:17px}
+.wa-panel{width:236px;background:#fff;color:#111827;border:1.5px solid #22c55e;box-shadow:0 6px 0 #22c55e,0 14px 30px rgba(0,0,0,.24);border-radius:18px;padding:13px;position:relative;display:none;flex-direction:column;gap:10px;text-align:left}
+.wa-panel.open{display:flex;animation:waIn .2s ease}
+.wa-panel::after{content:"";position:absolute;bottom:-9px;left:13px;width:16px;height:16px;background:#fff;border-right:1.5px solid #22c55e;border-bottom:1.5px solid #22c55e;transform:rotate(45deg)}
+@keyframes waIn{from{opacity:0;transform:translateY(8px) scale(.95)}to{opacity:1;transform:none}}
+.wa-head{display:flex;justify-content:space-between;align-items:center}
+.wa-badge{width:34px;height:34px;border-radius:50%;border:1.5px solid #111827;display:grid;place-items:center;color:#22c55e}
+.wa-badge svg{width:18px;height:18px;fill:currentColor}
+.wa-close{background:none;border:0;color:#6b7280;font-size:16px;cursor:pointer}
+.wa-title{font-size:14.5px;font-weight:800;line-height:1.3}
+.wa-cta{display:flex;justify-content:space-between;align-items:center;background:#111827;color:#fff;text-decoration:none;padding:9px 12px;border-radius:11px;font-size:12.5px;font-weight:700;box-shadow:0 3px 0 #22c55e}
+.wa-cta svg{width:15px;height:15px;fill:#22c55e;vertical-align:-3px}
+.wa-foot{text-align:center;font-size:9.5px;color:#6b7280}
+@media(max-width:768px){nav{display:none}#title{font-size:24px;min-height:80px}.card{min-width:250px}.wa-panel{width:216px}.hero{min-height:500px}}
 </style>
 </head>
-<body class="dark-mode">
+<body class="dark">
 <header>
-  <div class="logo"><span class="logo-mark">XG</span> XGatePay</div>
-  <nav>
-    <a href="#" data-i18n="nav_home">الرئيسية</a>
-    <a href="fol2.html?category=ادوات AI" data-i18n="nav_services">خدماتنا</a>
-    <a href="fol2.html?category=قنوات" data-i18n="nav_methods">طرق الدفع</a>
-    <a href="fol2.html?category=العاب" data-i18n="nav_prices">الأسعار</a>
-    <a href="#" data-i18n="nav_contact">تواصل معنا</a>
-  </nav>
-  <div class="header-actions">
-    <button class="btn-top" id="themeToggle" type="button" onclick="toggleDarkMode()">
-      <span id="themeIcon" style="display:inline-flex;align-items:center;">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-      </span>
-      <span id="themeLabel">وضع نهاري</span>
-    </button>
-    <button class="btn-top lang-btn" id="langToggle" type="button" onclick="toggleLanguage()" title="Change Language">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10"/>
-        <line x1="2" y1="12" x2="22" y2="12"/>
-        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-      </svg>
-      <span class="lang-code" id="langLabel">AR</span>
-    </button>
-    <span class="cart-icon" aria-label="السلة">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-    </span>
-  </div>
+<div class="logo">سهله باى</div>
+<nav><a href="#">الرئيسية</a><a href="fol2.html?category=ادوات AI">خدماتنا</a><a href="fol2.html?category=قنوات">طرق الدفع</a><a href="fol2.html?category=العاب">الأسعار</a><a href="#">تواصل معنا</a></nav>
+<div class="actions">
+<button class="btn" id="themeBtn"><span id="themeIcon"></span><span id="themeLabel">وضع نهاري</span></button>
+<button class="btn" id="langBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span id="langLabel">AR</span></button>
+<span class="cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>
+</div>
 </header>
-
-<section class="hero">
-  <div class="badge">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-    <span data-i18n="badge">بوابة دفع رقمية آمنة وموثوقة</span>
-  </div>
-  <h1 data-i18n="hero_title">معك في <b>أي مكان</b></h1>
-  <p data-i18n="hero_desc">ادفع، اشحن، واشتري كل خدماتك أونلاين في ثواني، بفودافون كاش، بدون فيزا.</p>
-</section>
-
-<section class="showcase">
-  <div class="laptop">
-    <div class="laptop-top">
-      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-      <div class="search" id="searchBox">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        <span id="typedUrl"></span>
-        <span class="cursor-blink" id="typedCursor"></span>
-        <input type="text" id="realSearchInput" class="search-input" placeholder="ابحث عن أي خدمة أو موقع...">
-      </div>
-    </div>
-    <div class="laptop-body">
-      <div class="text">
-        <h3 id="nagaTitle">مصر - السعودية<br><span>من فودافون كاش مع منصة XGatePay</span></h3>
-      </div>
-      <div class="img-box">
-        <img id="nagaSlider" class="naga-slide" src="Hua.jpg" alt="">
-      </div>
-    </div>
-  </div>
-  <div class="phone">
-    <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400" alt="">
-    <h4>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-      <span data-i18n="phone_paid">تم الدفع بنجاح</span>
-    </h4>
-    <p data-i18n="phone_sub">XGatePay - عملية دفع آمنة 100%</p>
-    <div class="row">
-      <div>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        <span data-i18n="phone_fast">فوري تأكيد</span>
-      </div>
-      <div>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <span data-i18n="phone_safe">آمن 100%</span>
-      </div>
-    </div>
-  </div>
-  <div class="card-small">
-    <div class="head"><span data-i18n="week_tx">عملياتك هذا الأسبوع</span><span>85%</span></div>
-    <div class="bars"><div><i></i></div><div><i></i></div><div><i></i></div></div>
-    <p style="font-size:11px; color:#888; margin-top:10px;" data-i18n="week_sub">دفعك أسرع وأسهل مع XGatePay</p>
-  </div>
-</section>
-
-<section class="cards-section">
-
-<div class="cards-title"><span data-i18n="sec_ai_title">اشتراكات الذكاء الاصطناعي الرسمية من بوابة دفع Xgatepay</span> <small data-i18n="sec_ai">All your AI tools in one place.</small></div>
-<div class="cards-scroll" data-route="fol2.html?category=ادوات AI">
-<div class="apple-card"><div class="top"><div class="new" style="color:#E60023;">VODAFONE CASH</div><img class="icon" src="https://cdn.simpleicons.org/vodafone/E60000"></div><h3>جديد جميع الخدمات<br>من فودافون كاش</h3><img class="main" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>ادفع بفودافون كاش من غير فيزا.</p><div class="price-row"><span class="price">ابدأ من 50 ج</span><button class="buy red">ادفع الآن</button></div></div>
-<div class="apple-card"><div class="top"><div class="new">BEST SELLER</div><img class="icon" src="cho.jpg"></div><h3>ChatGPT<br>Plus - GPT-5</h3><img class="main" src="cho.jpg"><div class="dots"><i></i><i></i><i></i><i></i></div><p>أسرع رد، صور، كود، وتحليل ملفات، مع GPT-5.</p><div class="price-row"><span class="price">من 450 ج / شهر</span><button class="buy">اشترك الآن</button></div></div>
-<div class="apple-card"><div class="top"><div class="new">NEW</div><img class="icon" src="https://cdn.simpleicons.org/claude/D97757"></div><h3>Claude<br>Claude Pro</h3><img class="main" src="cla.jpg"><div class="dots"><i></i><i></i><i></i><i></i></div><p>أفضل واحد في الكتابة والكود الطويل.</p><div class="price-row"><span class="price">من 400 جنيه / شهر</span><button class="buy">اشترك الآن</button></div></div>
-<div class="apple-card"><div class="top"><div class="new">VIDEO AI</div><img class="icon" src="https://cdn.simpleicons.org/youtube/FF0000"></div><h3>Flow<br>Google Flow - Veo 3</h3><img class="main" src="non.jpg"><div class="dots"><i></i><i></i><i></i><i></i></div><p>فيديوهات سينمائية بـ Veo 3 بجودة 4K.</p><div class="price-row"><span class="price">من 500 جنيه / شهر</span><button class="buy">اشترك الآن</button></div></div>
-<div class="apple-card"><div class="top"><div class="new">TRENDING</div><img class="icon" src="https://cdn.simpleicons.org/tiktok/000000"></div><h3>Higgsfield<br>Higgsfield AI</h3><img class="main" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>ترند التيك توك، فيديوهات احترافية.</p><div class="price-row"><span class="price">من 300 ج / شهر</span><button class="buy">اشترك الآن</button></div></div>
-<div class="apple-card"><div class="top"><div class="new">AVATAR</div><img class="icon" src="Hey.jpg"></div><h3>HeyGen<br>HeyGen Avatar</h3><img class="main" src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>فيديو بأفاتار بيتكلم زيك.</p><div class="price-row"><span class="price">من 380 ج / شهر</span><button class="buy">اشترك الآن</button></div></div>
-<div class="apple-card"><div class="top"><div class="new">PRO</div><img class="icon" src="Ado.jpg"></div><h3>Adobe<br>Creative Cloud</h3><img class="main" src="Ado.jpg"><div class="dots"><i></i><i></i><i></i><i></i></div><p>كل برامج أدوبي في حساب واحد.</p><div class="price-row"><span class="price">من 550 ج / شهر</span><button class="buy">اشترك الآن</button></div></div>
-</div>
-
-<div class="cards-title"><span data-i18n="sec_pro_title">ادوات الابداع</span> <small data-i18n="sec_pro">For creators & traders.</small></div>
-<div class="cards-scroll" data-route="fol2.html?category=ادوات AI">
-<div class="apple-card"><div class="top"><div class="new">FOR CODERS</div><img class="icon" src="https://cdn.simpleicons.org/cursor/000000"></div><h3>Cursor<br>Cursor Pro</h3><img class="main" src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>محرر كود بالذكاء الاصطناعي.</p><div class="price-row"><span class="price">من 400 ج / شهر</span><button class="buy">اشترك الآن</button></div></div>
-<div class="apple-card"><div class="top"><div class="new">BEST FOR ART</div><img class="icon" src="mmm.jpg"></div><h3>Midjourney<br>Midjourney Pro</h3><img class="main" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>أقوى أداة رسم بالذكاء الاصطناعي.</p><div class="price-row"><span class="price">من 480 ج / شهر</span><button class="buy">اشترك الآن</button></div></div>
-<div class="apple-card"><div class="top"><div class="new">PROXIMITY</div><img class="icon" src="xxx.jpg"></div><h3>Proximity<br>Proximity</h3><img class="main" src="xxx.jpg"><div class="dots"><i></i><i></i><i></i><i></i></div><p>اشتراك Proximity المميز.</p><div class="price-row"><span class="price">من 250 ج / شهر</span><button class="buy">اشترك الآن</button></div></div>
-<div class="apple-card"><div class="top"><div class="new">FOR TRADERS</div><img class="icon" src="https://cdn.simpleicons.org/tradingview/2962FF"></div><h3>TradingView<br>TradingView Pro</h3><img class="main" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>شارتات احترافية.</p><div class="price-row"><span class="price">من 320 ج / شهر</span><button class="buy">اشترك الآن</button></div></div>
-<div class="apple-card"><div class="top"><div class="new">NEW</div><img class="icon" src="https://cdn.simpleicons.org/google/4285F4"></div><h3>Google AI<br>Gemini Pro</h3><img class="main" src="https://images.unsplash.com/photo-1573804633927-bfcbcd909acd?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>اشتراك Gemini Advanced، بحث ذكي، كتابة، وتلخيص.</p><div class="price-row"><span class="price">من 350 ج / شهر</span><button class="buy">اشترك الآن</button></div></div>
-</div>
-
-<div class="cards-title"><span data-i18n="sec_games_title">عمالة ال Gamers</span> <small data-i18n="sec_games">Top up your game.</small></div>
-<div class="cards-scroll" data-route="fol2.html?category=العاب">
-<div class="apple-card"><div class="top"><div class="new">TOP SELLER</div><img class="icon" src="https://cdn.simpleicons.org/pubg/FFB900"></div><h3>PUBG Mobile<br>شحن شدات</h3><img class="main" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>اشحن شدات PUBG.</p><div class="price-row"><span class="price">من 45 ج</span><button class="buy">اشحن</button></div></div>
-<div class="apple-card"><div class="top"><div class="new">CLASSIC</div><img class="icon" src="crossfire.jpg"></div><h3>CrossFire<br>CrossFire</h3><img class="main" src="crossfire.jpg"><div class="dots"><i></i><i></i><i></i><i></i></div><p>اشحن ZP كروس فاير.</p><div class="price-row"><span class="price">من 35 ج</span><button class="buy">اشحن</button></div></div>
-<div class="apple-card"><div class="top"><div class="new">TRENDING</div><img class="icon" src="freefire.jpg"></div><h3>Free Fire<br>شحن جواهر</h3><img class="main" src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>اشحن جواهر Free Fire.</p><div class="price-row"><span class="price">من 30 ج</span><button class="buy">اشحن</button></div></div>
-<div class="apple-card"><div class="top"><div class="new">NEW</div><img class="icon" src="https://cdn.simpleicons.org/epicgames/2A2A2A"></div><h3>Fortnite<br>شحن V-Bucks</h3><img class="main" src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>اشحن V-Bucks.</p><div class="price-row"><span class="price">من 80 ج</span><button class="buy">اشحن</button></div></div>
-</div>
-
-<div class="cards-title"><span>Ways to save.</span> <small data-i18n="sec_save">Right here at XGatePay.</small></div>
-<div class="cards-scroll" data-route="fol2.html?category=قنوات">
-<div class="apple-card"><div class="top"><div class="new">STUDENT OFFER</div></div><h3>خصم للطلبة<br>خصم 40% على أول دفع</h3><img class="main" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>بكارنيه الجامعة، أول دفع ليك بـ 150 ج بدل 250 ج.</p><div class="price-row"><span class="price">150 ج بدل 250 ج</span><button class="buy">اشترك الآن</button></div></div>
-<div class="apple-card"><div class="top"><div class="new">FAMILY</div></div><h3>باقة العائلة<br>لـ 3 أفراد</h3><img class="main" src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>ادفع لكل أفراد الأسرة من حساب واحد.</p><div class="price-row"><span class="price">احجز من 1500 ريال</span><button class="buy">احجز الآن</button></div></div>
-</div>
-
-<div class="cards-title"><span>Parties & Events.</span> <small data-i18n="sec_events">Book your ticket with XGatePay.</small></div>
-<div class="cards-scroll" data-route="fol2.html?category=قنوات">
-<div class="apple-card"><div class="top"><div class="new">ROTANA</div><img class="icon" src="https://www.creationgulf.com/wp-content/uploads/2023/06/25-rotana.jpg" alt="Rotana"></div><h3>حفلة روتانا خليجية<br>ليلة طرب خليجية</h3><img class="main" src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=600" alt="حفلة روتانا"><div class="dots"><i></i><i></i><i></i><i></i></div><p>حفلة روتانا الخليجية، أجمل أغاني الطرب الخليجي، احجز تذكرتك دلوقتي.</p><div class="price-row"><span class="price">من 500 ريال / تذكرة</span><button class="buy">احجز تذكرتك</button></div></div>
-<div class="apple-card"><div class="top"><div class="new">فنان العرب</div><img class="icon" src="https://aghaniaghani.com/wp-content/uploads/2023/07/mhamad-abdo.jpg" alt="محمد عبده"></div><h3>حفل محمد عبده<br>فنان العرب</h3><img class="main" src="https://www.aljawharamag.com/aljawhara/uploads/2020/05/189961-1715205388.jpg" alt="محمد عبده على المسرح"><div class="dots"><i></i><i></i><i></i><i></i></div><p>ليلة استثنائية مع فنان العرب محمد عبده، احجز تذكرتك قبل ما تخلص.</p><div class="price-row"><span class="price">من 650 ريال / تذكرة</span><button class="buy">احجز تذكرتك</button></div></div>
-</div>
-
-<div class="cards-title"><span>Programs for You.</span> <small data-i18n="sec_programs">Start your journey.</small></div>
-<div class="cards-scroll" data-route="fol2.html?category=قنوات">
-<div class="apple-card"><div class="top"><div class="new">7 DAYS</div></div><h3>برنامج توفير<br>7 أيام للتوفير</h3><img class="main" src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>7 أيام توفير.</p><div class="price-row"><span class="price">مجاني</span><button class="buy">ابدأ الآن</button></div></div>
-<div class="apple-card"><div class="top"><div class="new">BEST SELLER</div></div><h3>برنامج VIP<br>21 يوم لمزايا VIP</h3><img class="main" src="https://images.unsplash.com/photo-1506126279646-a697353d3166?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>21 يوم مزايا VIP.</p><div class="price-row"><span class="price">700 ريال</span><button class="buy">انضم الآن</button></div></div>
-</div>
-</section>
-
+<section class="hero" id="hero"></section>
+<section class="cards-section" id="cards"></section>
 <footer>
-  <div class="footer-grid">
-    <div class="footer-col">
-      <h4 data-i18n="ft_title">XGatePay - خدمة مميزة</h4>
-      <p data-i18n="ft_desc">بوابة دفع رقمية متكاملة لشحن الألعاب، اشتراكات الذكاء الاصطناعي، والأدوات الرقمية بأسرع طرق الدفع المحلية والآمنة.</p>
-      <div class="footer-badges">
-        <span class="footer-badge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          <span data-i18n="ft_fast">تنفيذ سريع</span>
-        </span>
-        <span class="footer-badge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <span data-i18n="ft_safe">حماية وأمان</span>
-        </span>
-        <span class="footer-badge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          <span data-i18n="ft_support">دعم مستمر</span>
-        </span>
-      </div>
-    </div>
-    <div class="footer-col">
-      <h4 data-i18n="ft_links">روابط سريعة</h4>
-      <ul>
-        <li><a href="#" data-i18n="nav_home">الرئيسية</a></li>
-        <li><a href="fol2.html?category=ادوات AI" data-i18n="ft_plans">خدماتنا والباقات</a></li>
-        <li><a href="fol2.html?category=قنوات" data-i18n="ft_avail">طرق الدفع المتاحة</a></li>
-        <li><a href="#" data-i18n="ft_privacy">سياسة الخصوصية والشروط</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4 data-i18n="ft_why">لماذا تختارنا؟</h4>
-      <ul>
-        <li data-i18n="ft_w1">• أسعار تنافسية وباقات مرنة</li>
-        <li data-i18n="ft_w2">• سهولة الدفع عبر المحافظ الإلكترونية</li>
-        <li data-i18n="ft_w3">• تجربة استخدام واضحة ومباشرة</li>
-        <li data-i18n="ft_w4">• متابعة مستمرة للطلبات</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="footer-platforms">
-    <div class="footer-platforms-label">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-      <span data-i18n="ft_platforms">منصات</span>
-    </div>
-    <div class="platforms-list">
-      <a class="platform-link" href="https://x.com" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        <span>X</span>
-      </a>
-      <a class="platform-link" href="https://facebook.com" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.563 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988A10.003 10.003 0 0 0 22 12z"/></svg>
-        <span>Facebook</span>
-      </a>
-      <a class="platform-link" href="https://youtube.com" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-        <span>YouTube</span>
-      </a>
-      <a class="platform-link" href="https://t.me" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-        <span>Telegram</span>
-      </a>
-      <a class="platform-link" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.42 0 .04 5.38.04 12c0 2.11.55 4.17 1.6 5.99L0 24l6.17-1.62A11.94 11.94 0 0 0 12.04 24h.01c6.62 0 12-5.38 12-12 0-3.2-1.25-6.21-3.53-8.52zM12.05 21.97h-.01a9.92 9.92 0 0 1-5.06-1.39l-.36-.22-3.66.96.98-3.57-.24-.37A9.93 9.93 0 0 1 2.04 12c0-5.51 4.49-10 10.01-10 2.67 0 5.18 1.04 7.07 2.93A9.94 9.94 0 0 1 22.05 12c0 5.51-4.49 9.97-10 9.97zm5.47-7.47c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.12 4.52.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
-        <span>WhatsApp</span>
-      </a>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <div data-i18n="ft_copy">© 2027 XGatePay.com — جميع الحقوق محفوظة.</div>
-    <div data-i18n="ft_tag">بوابة دفع رقمية موثوقة • XGatePay</div>
-  </div>
-</footer>
-
-<!-- ويدجت واتساب المقفول افتراضياً -->
-<div class="wa-widget" id="waWidget">
-  <div class="wa-panel" id="waPanel" role="dialog" aria-label="WhatsApp Support">
-    <div class="wa-panel-head">
-      <span class="wa-panel-badge">
-        <svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.42 0 .04 5.38.04 12c0 2.11.55 4.17 1.6 5.99L0 24l6.17-1.62A11.94 11.94 0 0 0 12.04 24h.01c6.62 0 12-5.38 12-12 0-3.2-1.25-6.21-3.53-8.52z"/></svg>
-      </span>
-      <button type="button" class="wa-panel-close" id="waPanelClose" aria-label="إغلاق">×</button>
-    </div>
-    <div class="wa-panel-title" data-i18n="wa_panel_title">Hi there!<br>How can I help you?</div>
-    <a class="wa-panel-cta" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer">
-      <span>
-        <svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.42 0 .04 5.38.04 12c0 2.11.55 4.17 1.6 5.99L0 24l6.17-1.62A11.94 11.94 0 0 0 12.04 24h.01c6.62 0 12-5.38 12-12 0-3.2-1.25-6.21-3.53-8.52z"/></svg>
-        <span data-i18n="wa_cta">Chat with us</span>
-      </span>
-      <span>›</span>
-    </a>
-    <div class="wa-panel-foot">⚡ Powered by XGatePay</div>
-  </div>
-  <div class="wa-bar">
-    <button type="button" class="wa-fab" id="waFab" aria-label="WhatsApp Support" aria-expanded="false">
-      <svg id="waFabIcon" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.42 0 .04 5.38.04 12c0 2.11.55 4.17 1.6 5.99L0 24l6.17-1.62A11.94 11.94 0 0 0 12.04 24h.01c6.62 0 12-5.38 12-12 0-3.2-1.25-6.21-3.53-8.52zM12.05 21.97h-.01a9.92 9.92 0 0 1-5.06-1.39l-.36-.22-3.66.96.98-3.57-.24-.37A9.93 9.93 0 0 1 2.04 12c0-5.51 4.49-10 10.01-10 2.67 0 5.18 1.04 7.07 2.93A9.94 9.94 0 0 1 22.05 12c0 5.51-4.49 9.97-10 9.97zm5.47-7.47c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.12 4.52.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
-    </button>
-    <button type="button" class="wa-dismiss" id="waDismiss" aria-label="إخفاء الرسالة">×</button>
-    <button type="button" class="wa-pill" id="waPill" data-i18n="wa_cta">Chat with us</button>
-  </div>
+<div class="fgrid">
+<div><h4>SahlaPay - خدمة مميزة</h4>
+<p>بوابة دفع رقمية متكاملة لشحن الألعاب، اشتراكات الذكاء الاصطناعي، والأدوات الرقمية بأسرع طرق الدفع المحلية والآمنة.</p>
+<div class="feats">
+<span class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>تنفيذ سريع</span>
+<span class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>حماية وأمان</span>
+<span class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>دعم مستمر</span>
+</div></div>
+<div><h4>روابط سريعة</h4><ul><li><a href="#">الرئيسية</a></li><li><a href="fol2.html?category=ادوات AI">خدماتنا والباقات</a></li><li><a href="fol2.html?category=قنوات">طرق الدفع المتاحة</a></li><li><a href="#">سياسة الخصوصية والشروط</a></li></ul></div>
+<div><h4>لماذا تختارنا؟</h4><ul><li>• أسعار تنافسية وباقات مرنة</li><li>• سهولة الدفع عبر المحافظ الإلكترونية</li><li>• تجربة استخدام واضحة ومباشرة</li><li>• متابعة مستمرة للطلبات</li></ul></div>
 </div>
-
+<div class="platforms-wrap">
+<div class="platforms-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>منصات</div>
+<div class="platforms">
+<a href="https://x.com" target="_blank">X <svg viewBox="0 0 24 24"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93z"/></svg></a>
+<a href="https://facebook.com" target="_blank">Facebook <svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.32l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg></a>
+<a href="https://youtube.com" target="_blank">YouTube <svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
+<a href="https://t.me" target="_blank">Telegram <svg viewBox="0 0 24 24"><path d="M11.94 0C5.34 0 0 5.34 0 11.94s5.34 11.94 11.94 11.94 11.94-5.34 11.94-11.94S18.54 0 11.94 0zm5.86 8.13l-1.97 9.3c-.15.66-.54.82-1.1.51l-3.04-2.24-1.47 1.41c-.16.17-.3.3-.61.3l.22-3.14 5.72-5.17c.25-.22-.05-.35-.39-.12L7.9 13.4 4.85 12.45c-.66-.21-.68-.66.14-.98l11.93-4.6c.55-.21 1.04.12.88 1.26z"/></svg></a>
+<a href="https://wa.me/201000000000" target="_blank">WhatsApp <svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.42 0 .04 5.38.04 12c0 2.11.55 4.17 1.6 5.99L0 24l6.17-1.62A11.94 11.94 0 0 0 12.04 24c6.62 0 12-5.38 12-12 0-3.2-1.25-6.21-3.53-8.52zM12.05 21.97a9.92 9.92 0 0 1-5.06-1.39l-.36-.22-3.66.96.98-3.57-.24-.37A9.93 9.93 0 0 1 2.04 12c0-5.51 4.49-10 10.01-10 2.67 0 5.18 1.04 7.07 2.93A9.94 9.94 0 0 1 22.05 12c0 5.51-4.49 9.97-10 9.97z"/></svg></a>
+</div></div>
+<div class="fbottom"><span>© 2027 SahlaPay.com — جميع الحقوق محفوظة.</span><span>بوابة دفع رقمية موثوقة • SahlaPay</span></div>
+</footer>
+<div class="wa-widget" id="waWidget">
+<div class="wa-panel" id="waPanel">
+<div class="wa-head"><span class="wa-badge" id="waBadge"></span><button class="wa-close" id="waClose">×</button></div>
+<div class="wa-title">Hi there!<br>How can I help you?</div>
+<a class="wa-cta" href="https://wa.me/201000000000" target="_blank"><span id="waCtaIcon"></span><span>›</span></a>
+<div class="wa-foot">⚡ Powered by SPay</div>
+</div>
+<div class="wa-bar"><button class="wa-fab" id="waFab"></button><button class="wa-dismiss" id="waDismiss">×</button><button class="wa-pill" id="waPill">Chat with us</button></div>
+</div>
 <script>
-const sunSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
-const moonSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-
-let currentLang = 'ar';
-
-const i18n = {
-  ar: {
-    title: 'XGatePay - بوابة دفع رقمية',
-    nav_home: 'الرئيسية',
-    nav_services: 'خدماتنا',
-    nav_methods: 'طرق الدفع',
-    nav_prices: 'الأسعار',
-    nav_contact: 'تواصل معنا',
-    day_mode: 'وضع نهاري',
-    night_mode: 'وضع ليلي',
-    badge: 'بوابة دفع رقمية آمنة وموثوقة',
-    hero_title: 'معك في <b>أي مكان</b>',
-    hero_desc: 'ادفع، اشحن، واشتري كل خدماتك أونلاين في ثواني، بفودافون كاش، بدون فيزا.',
-    search_ph: 'ابحث عن أي خدمة أو موقع...',
-    phone_paid: 'تم الدفع بنجاح',
-    phone_sub: 'XGatePay - عملية دفع آمنة 100%',
-    phone_fast: 'فوري تأكيد',
-    phone_safe: 'آمن 100%',
-    week_tx: 'عملياتك هذا الأسبوع',
-    week_sub: 'دفعك أسرع وأسهل مع XGatePay',
-    sec_ai_title: 'اشتراكات الذكاء الاصطناعي الرسمية من بوابة دفع Xgatepay',
-    sec_ai: 'All your AI tools in one place.',
-    sec_pro_title: 'ادوات الابداع',
-    sec_pro: 'For creators & traders.',
-    sec_games_title: 'عمالة ال Gamers',
-    sec_games: 'Top up your game.',
-    sec_save: 'Right here at XGatePay.',
-    sec_events: 'Book your ticket with XGatePay.',
-    sec_programs: 'Start your journey.',
-    ft_title: 'XGatePay - خدمة مميزة',
-    ft_desc: 'بوابة دفع رقمية متكاملة لشحن الألعاب، اشتراكات الذكاء الاصطناعي، والأدوات الرقمية بأسرع طرق الدفع المحلية والآمنة.',
-    ft_fast: 'تنفيذ سريع',
-    ft_safe: 'حماية وأمان',
-    ft_support: 'دعم مستمر',
-    ft_links: 'روابط سريعة',
-    ft_plans: 'خدماتنا والباقات',
-    ft_avail: 'طرق الدفع المتاحة',
-    ft_privacy: 'سياسة الخصوصية والشروط',
-    ft_why: 'لماذا تختارنا؟',
-    ft_w1: '• أسعار تنافسية وباقات مرنة',
-    ft_w2: '• سهولة الدفع عبر المحافظ الإلكترونية',
-    ft_w3: '• تجربة استخدام واضحة ومباشرة',
-    ft_w4: '• متابعة مستمرة للطلبات',
-    ft_platforms: 'منصات',
-    ft_copy: '© 2027 XGatePay.com — جميع الحقوق محفوظة.',
-    ft_tag: 'بوابة دفع رقمية موثوقة • XGatePay',
-    wa_cta: 'Chat with us',
-    wa_panel_title: 'Hi there!<br>How can I help you?'
-  },
-  en: {
-    title: 'XGatePay - Digital Payment Gateway',
-    nav_home: 'Home',
-    nav_services: 'Services',
-    nav_methods: 'Payment Methods',
-    nav_prices: 'Pricing',
-    nav_contact: 'Contact Us',
-    day_mode: 'Day Mode',
-    night_mode: 'Night Mode',
-    badge: 'Safe & Trusted Digital Payment Gateway',
-    hero_title: 'With You <b>Anywhere</b>',
-    hero_desc: 'Pay, top up, and buy all your digital services online in seconds with Vodafone Cash, no card needed.',
-    search_ph: 'Search any service or website...',
-    phone_paid: 'Payment Successful',
-    phone_sub: 'XGatePay - 100% Secure Payment',
-    phone_fast: 'Instant Confirm',
-    phone_safe: '100% Safe',
-    week_tx: 'Your Weekly Activity',
-    week_sub: 'Faster & easier payments with XGatePay',
-    sec_ai_title: 'AI Tools.',
-    sec_ai: 'All your AI tools in one place.',
-    sec_pro_title: 'Pro Tools.',
-    sec_pro: 'For creators & traders.',
-    sec_games_title: 'Games.',
-    sec_games: 'Top up your game.',
-    sec_save: 'Right here at XGatePay.',
-    sec_events: 'Book your ticket with XGatePay.',
-    sec_programs: 'Start your journey.',
-    ft_title: 'XGatePay - Premium Service',
-    ft_desc: 'A complete digital payment gateway for game top-ups, AI subscriptions, and digital tools with fast local payments.',
-    ft_fast: 'Fast Delivery',
-    ft_safe: 'Security First',
-    ft_support: '24/7 Support',
-    ft_links: 'Quick Links',
-    ft_plans: 'Services & Plans',
-    ft_avail: 'Payment Methods',
-    ft_privacy: 'Privacy & Terms',
-    ft_why: 'Why Choose Us?',
-    ft_w1: '• Competitive prices & flexible plans',
-    ft_w2: '• Easy wallet & instant checkout',
-    ft_w3: '• Clean & direct user experience',
-    ft_w4: '• Continuous order tracking',
-    ft_platforms: 'Platforms',
-    ft_copy: '© 2027 XGatePay.com — All rights reserved.',
-    ft_tag: 'Trusted Digital Payment Gateway • XGatePay',
-    wa_cta: 'Chat with us',
-    wa_panel_title: 'Hi there!<br>How can I help you?'
-  }
-};
-
-function updateThemeLabel() {
-  const isDark = document.body.classList.contains('dark-mode');
-  const dict = i18n[currentLang];
-  document.getElementById('themeIcon').innerHTML = isDark ? sunSvg : moonSvg;
-  document.getElementById('themeLabel').textContent = isDark ? dict.day_mode : dict.night_mode;
-}
-
-function toggleDarkMode() {
-  document.body.classList.toggle('dark-mode');
-  updateThemeLabel();
-}
-
-// Auto Slider - تبديل ترتيب الصورة 3 و 1 + إزالة "ولا بنك"
-const nagaSlides = [
-  {
-    src: 'Hua.jpg',
-    title_ar: 'مصر - السعودية<br><span>من فودافون كاش مع منصة XGatePay</span>',
-    title_en: 'Egypt - KSA<br><span>Vodafone Cash with XGatePay</span>'
-  },
-  {
-    src: 'cho.jpg',
-    title_ar: 'ادفع في ثواني<br><span>من غير فيزا</span>',
-    title_en: 'Pay in Seconds<br><span>No Card Needed</span>'
-  },
-  {
-    src: 'q1q.jpg',
-    title_ar: 'حول فلوسك<br><span>من أي محفظة مختلفة بسهوله</span>',
-    title_en: 'Transfer Easily<br><span>From Any Wallet</span>'
-  }
-];
-let nagaIndex = 0;
-const nagaSliderEl = document.getElementById('nagaSlider');
-const nagaTitleEl = document.getElementById('nagaTitle');
-
-function applySlideTitle() {
-  const slide = nagaSlides[nagaIndex];
-  nagaTitleEl.innerHTML = currentLang === 'ar' ? slide.title_ar : slide.title_en;
-}
-
-function toggleLanguage() {
-  currentLang = currentLang === 'ar' ? 'en' : 'ar';
-  const dict = i18n[currentLang];
-  document.documentElement.lang = currentLang;
-  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-  document.title = dict.title;
-  document.getElementById('langLabel').textContent = currentLang === 'ar' ? 'AR' : 'EN';
-  document.getElementById('realSearchInput').placeholder = dict.search_ph;
-
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (dict[key] !== undefined) {
-      el.innerHTML = dict[key];
-    }
-  });
-
-  updateThemeLabel();
-  applySlideTitle();
-}
-
-// حركة كتابة ومسح رابط الموقع + التحويل لخانة بحث عند الضغط
-const urlText = 'www.xgatepay.com';
-const searchBox = document.getElementById('searchBox');
-const typedUrlEl = document.getElementById('typedUrl');
-const typedCursor = document.getElementById('typedCursor');
-const realSearchInput = document.getElementById('realSearchInput');
-
-let charIndex = 0;
-let isDeleting = false;
-let isTypingPaused = false;
-let typingTimer = null;
-
-function typeUrlLoop() {
-  if (isTypingPaused) return;
-  if (!isDeleting) {
-    typedUrlEl.textContent = urlText.slice(0, charIndex + 1);
-    charIndex++;
-    if (charIndex === urlText.length) {
-      isDeleting = true;
-      typingTimer = setTimeout(typeUrlLoop, 1800);
-      return;
-    }
-    typingTimer = setTimeout(typeUrlLoop, 110);
-  } else {
-    typedUrlEl.textContent = urlText.slice(0, charIndex - 1);
-    charIndex--;
-    if (charIndex === 0) {
-      isDeleting = false;
-      typingTimer = setTimeout(typeUrlLoop, 450);
-      return;
-    }
-    typingTimer = setTimeout(typeUrlLoop, 60);
-  }
-}
-
-searchBox.addEventListener('click', () => {
-  if (isTypingPaused) return;
-  isTypingPaused = true;
-  clearTimeout(typingTimer);
-  searchBox.classList.add('is-editing');
-  typedUrlEl.style.display = 'none';
-  typedCursor.style.display = 'none';
-  realSearchInput.style.display = 'block';
-  realSearchInput.focus();
-});
-
-realSearchInput.addEventListener('blur', () => {
-  if (realSearchInput.value.trim() !== '') return;
-  searchBox.classList.remove('is-editing');
-  realSearchInput.style.display = 'none';
-  typedUrlEl.style.display = 'inline';
-  typedCursor.style.display = 'inline-block';
-  isTypingPaused = false;
-  typeUrlLoop();
-});
-
-typeUrlLoop();
-
-setInterval(() => {
-  nagaSliderEl.style.opacity = '0';
-  nagaTitleEl.style.opacity = '0';
-  setTimeout(() => {
-    nagaIndex = (nagaIndex + 1) % nagaSlides.length;
-    nagaSliderEl.src = nagaSlides[nagaIndex].src;
-    applySlideTitle();
-    nagaSliderEl.style.opacity = '1';
-    nagaTitleEl.style.opacity = '1';
-  }, 250);
-}, 10000);
-
-// ويدجت واتساب المقفول افتراضياً
-(function initWaWidget(){
-  const widget = document.getElementById('waWidget');
-  const panel = document.getElementById('waPanel');
-  const fab = document.getElementById('waFab');
-  const fabIcon = document.getElementById('waFabIcon');
-  const pill = document.getElementById('waPill');
-  const dismiss = document.getElementById('waDismiss');
-  const panelClose = document.getElementById('waPanelClose');
-  const waPath = fabIcon.innerHTML;
-  const chevronSvg = '<polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
-
-  function setOpen(open){
-    panel.classList.toggle('open', open);
-    fab.classList.toggle('is-open', open);
-    fab.setAttribute('aria-expanded', String(open));
-    pill.classList.toggle('hidden', open);
-    dismiss.style.display = open ? 'none' : '';
-    fabIcon.innerHTML = open ? chevronSvg : waPath;
-  }
-
-  fab.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!panel.classList.contains('open')); });
-  pill.addEventListener('click', (e) => { e.stopPropagation(); setOpen(true); });
-  panelClose.addEventListener('click', (e) => { e.stopPropagation(); setOpen(false); });
-  dismiss.addEventListener('click', (e) => { e.stopPropagation(); pill.classList.add('hidden'); dismiss.style.display = 'none'; });
-  document.addEventListener('click', (e) => {
-    if(panel.classList.contains('open') && !widget.contains(e.target)) setOpen(false);
-  });
-})();
-
-// توجيه الكروت والأزرار إلى كتالوج fol2.html حسب القسم
-document.querySelectorAll('.cards-scroll[data-route]').forEach(row => {
-  const route = row.dataset.route;
-  row.querySelectorAll('.apple-card').forEach(card => {
-    card.addEventListener('click', () => {
-      window.location.href = route;
-    });
-    const btn = card.querySelector('.buy');
-    if (btn) {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        window.location.href = route;
-      });
-    }
-  });
-});
+const CONFIG={slideSeconds:7,searchUrl:'www.Sahlapay.com',slides:[
+{img:'Hua.jpg',ar:'مصر - السعودية<br><span>من فودافون كاش مع منصة SahlaPay</span>',en:'Egypt - KSA<br><span>Vodafone Cash with SahlaPay</span>'},
+{img:'cho.jpg',ar:'ادفع في ثواني<br><span>من غير فيزا</span>',en:'Pay in Seconds<br><span>No Card Needed</span>'},
+{img:'q1q.jpg',ar:'حول فلوسك<br><span>من أي محفظة مختلفة بسهوله</span>',en:'Transfer Easily<br><span>From Any Wallet</span>'},
+{img:'cla.jpg',ar:'اشتراكات رسمية<br><span>ChatGPT و Claude وكل أدوات AI</span>',en:'Official Plans<br><span>ChatGPT, Claude & All AI Tools</span>'}]};
+const ICON={
+sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
+moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+wa:'<svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.42 0 .04 5.38.04 12c0 2.11.55 4.17 1.6 5.99L0 24l6.17-1.62A11.94 11.94 0 0 0 12.04 24c6.62 0 12-5.38 12-12 0-3.2-1.25-6.21-3.53-8.52zM12.05 21.97a9.92 9.92 0 0 1-5.06-1.39l-.36-.22-3.66.96.98-3.57-.24-.37A9.93 9.93 0 0 1 2.04 12c0-5.51 4.49-10 10.01-10 2.67 0 5.18 1.04 7.07 2.93A9.94 9.94 0 0 1 22.05 12c0 5.51-4.49 9.97-10 9.97zm5.47-7.47c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.12 4.52.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>',
+chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>'};
+const AI='fol2.html?category=ادوات AI',GAME='fol2.html?category=العاب',CH='fol2.html?category=قنوات';
+const searchCatalog=[
+{label:'أدوات AI',tag:'ذكاء اصطناعي',url:AI,keywords:['ادوات ai','ai','ذكاء اصطناعي','ذكاء']},
+{label:'ChatGPT Plus',tag:'ذكاء اصطناعي',url:AI+'&q=chatgpt',keywords:['chatgpt','شات جي بي تي','شات','gpt','تشات']},
+{label:'Claude Pro',tag:'ذكاء اصطناعي',url:AI+'&q=claude',keywords:['claude','كلود','كلاود']},
+{label:'Gemini Pro',tag:'ذكاء اصطناعي',url:AI+'&q=gemini',keywords:['gemini','جيميني','جيمني']},
+{label:'Google Flow - Veo 3',tag:'فيديو AI',url:AI+'&q=flow',keywords:['flow','فلو','veo','فيو','فيديو']},
+{label:'Higgsfield AI',tag:'فيديو AI',url:AI+'&q=higgsfield',keywords:['higgsfield','هيجسفيلد','تيك توك']},
+{label:'HeyGen Avatar',tag:'أفاتار',url:AI+'&q=heygen',keywords:['heygen','هيجن','افاتار']},
+{label:'Adobe Creative Cloud',tag:'تصميم',url:AI+'&q=adobe',keywords:['adobe','ادوبي','فوتوشوب']},
+{label:'Cursor Pro',tag:'برمجة',url:AI+'&q=cursor',keywords:['cursor','كيرسر','كود','برمجه']},
+{label:'Midjourney Pro',tag:'رسم AI',url:AI+'&q=midjourney',keywords:['midjourney','ميدجيرني','رسم']},
+{label:'TradingView Pro',tag:'تداول',url:AI+'&q=tradingview',keywords:['tradingview','تريدنج','تداول']},
+{label:'شحن الألعاب',tag:'ألعاب',url:GAME,keywords:['العاب','لعب','شحن','شدات','جواهر']},
+{label:'PUBG Mobile - شحن شدات',tag:'ألعاب',url:GAME+'&q=pubg',keywords:['pubg','ببجي','شدات','uc']},
+{label:'Free Fire - شحن جواهر',tag:'ألعاب',url:GAME+'&q=freefire',keywords:['free fire','فري فاير','جواهر']},
+{label:'CrossFire',tag:'ألعاب',url:GAME+'&q=crossfire',keywords:['crossfire','كروس فاير','zp']},
+{label:'Fortnite - V-Bucks',tag:'ألعاب',url:GAME+'&q=fortnite',keywords:['fortnite','فورتنايت','vbucks']},
+{label:'القنوات',tag:'قنوات',url:CH,keywords:['قنوات','قناه','افلام','مسلسلات','رياضه']},
+{label:'Netflix',tag:'قنوات',url:CH+'&q=netflix',keywords:['netflix','نتفليكس','نتفلكس']},
+{label:'beIN Sport',tag:'قنوات',url:CH+'&q=bein',keywords:['bein','بين سبورت','بي ان','كوره']},
+{label:'فودافون كاش',tag:'دفع',url:AI,keywords:['فودافون كاش','vodafone cash','فودافون','كاش','محفظه','دفع']}];
+function normalizeArabic(t){return (t||'').toLowerCase().trim().replace(/[أإآا]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ')}
+function escapeRegExp(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function highlightMatch(label,q){q=(q||'').trim();return q?label.replace(new RegExp('('+escapeRegExp(q)+')','ig'),'<mark>$1</mark>'):label}
+function getMatchedSuggestions(raw){const q=normalizeArabic(raw);if(!q)return[];return searchCatalog.map(item=>{const L=normalizeArabic(item.label),T=normalizeArabic(item.tag),K=item.keywords.map(normalizeArabic);let score=0;if(L.startsWith(q))score=100;else if(K.some(k=>k.startsWith(q)))score=80;else if(L.includes(q))score=60;else if(K.some(k=>k.includes(q)))score=40;else if(T.includes(q))score=20;return{...item,score}}).filter(i=>i.score>0).sort((a,b)=>b.score-a.score).slice(0,6)}
+let lang='ar',current=0,timer;const hero=document.getElementById('hero');
+hero.innerHTML=CONFIG.slides.map((s,n)=>`<div class="slide${n?'':' active'}" style="background-image:url('${s.img}')"></div>`).join('')+
+`<div class="content"><h1 id="title">${CONFIG.slides[0].ar}</h1>
+<div class="search-wrap" id="searchWrap"><form class="search" id="searchForm" autocomplete="off">
+<div class="box" id="searchBox">${ICON.lock}<span id="typed"></span><span class="cursor"></span></div>
+<input id="input" placeholder="ابحث عن أي خدمة..."><button>ابحث</button></form>
+<div class="suggestions" id="suggestions"></div></div>
+<p class="sub" id="sub">ادفع، اشحن، واشتري كل خدماتك أونلاين في ثواني، بفودافون كاش، بدون فيزا.</p></div>
+<div class="dots">${CONFIG.slides.map((_,n)=>`<i class="${n?'':'active'}" data-n="${n}"></i>`).join('')}</div>`;
+const slideEls=hero.querySelectorAll('.slide'),dotEls=hero.querySelectorAll('.dots i'),titleEl=document.getElementById('title');
+function show(n){current=n;slideEls.forEach((s,k)=>s.classList.toggle('active',k===n));dotEls.forEach((d,k)=>d.classList.toggle('active',k===n));titleEl.style.opacity=0;setTimeout(()=>{titleEl.innerHTML=CONFIG.slides[n][lang];titleEl.style.opacity=1},350);restart()}
+function restart(){clearInterval(timer);timer=setInterval(()=>show((current+1)%CONFIG.slides.length),CONFIG.slideSeconds*1000)}
+dotEls.forEach(d=>d.onclick=()=>show(+d.dataset.n));restart();
+const typed=document.getElementById('typed');let n=0,del=false,pause=false;
+(function type(){if(!pause){typed.textContent=CONFIG.searchUrl.slice(0,del?n-1:n+1);n+=del?-1:1;if(n===CONFIG.searchUrl.length)del=true;if(n===0)del=false}setTimeout(type,n===CONFIG.searchUrl.length?2000:n===0?600:del?60:110)})();
+const input=document.getElementById('input'),sugBox=document.getElementById('suggestions');
+let currentMatches=[],activeIdx=-1;
+function closeSuggestions(){sugBox.classList.remove('show');activeIdx=-1}
+function selectSuggestion(item){if(item)location.href=item.url}
+function renderSuggestions(){const q=input.value.trim();activeIdx=-1;if(!q){currentMatches=[];closeSuggestions();return}currentMatches=getMatchedSuggestions(q);sugBox.classList.add('show');sugBox.innerHTML=currentMatches.length?currentMatches.map((item,idx)=>`<button type="button" class="suggestion-item" onmousedown="event.preventDefault();selectSuggestion(currentMatches[${idx}])"><span class="suggestion-main">${ICON.search}<span dir="auto">${highlightMatch(item.label,q)}</span></span><span class="suggestion-tag">${item.tag}</span></button>`).join(''):`<div class="suggestion-empty">لا توجد اقتراحات مطابقة لـ "${q}"</div>`}
+document.getElementById('searchBox').onclick=()=>{pause=true;document.getElementById('searchBox').style.display='none';input.style.display='block';input.focus()};
+input.addEventListener('input',renderSuggestions);input.addEventListener('focus',renderSuggestions);
+input.addEventListener('keydown',e=>{const btns=sugBox.querySelectorAll('.suggestion-item');if(e.key==='ArrowDown'&&btns.length){e.preventDefault();activeIdx=(activeIdx+1)%btns.length}else if(e.key==='ArrowUp'&&btns.length){e.preventDefault();activeIdx=(activeIdx-1+btns.length)%btns.length}else if(e.key==='Escape'){closeSuggestions();return}else return;btns.forEach((b,i)=>b.classList.toggle('active',i===activeIdx))});
+document.addEventListener('click',e=>{if(!document.getElementById('searchWrap').contains(e.target))closeSuggestions()});
+document.getElementById('searchForm').onsubmit=e=>{e.preventDefault();if(activeIdx>=0&&currentMatches[activeIdx])return selectSuggestion(currentMatches[activeIdx]);const first=getMatchedSuggestions(input.value)[0];location.href=first?first.url:AI+'&q='+encodeURIComponent(input.value.trim())};
+const themeIcon=document.getElementById('themeIcon'),themeLabel=document.getElementById('themeLabel');
+function paintTheme(){const dark=document.body.classList.contains('dark');themeIcon.innerHTML=dark?ICON.sun:ICON.moon;themeLabel.textContent=dark?'وضع نهاري':'وضع ليلي'}
+paintTheme();document.getElementById('themeBtn').onclick=()=>{document.body.classList.toggle('dark');paintTheme()};
+document.getElementById('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.getElementById('langLabel').textContent=lang.toUpperCase();titleEl.innerHTML=CONFIG.slides[current][lang];document.getElementById('sub').textContent=lang==='ar'?'ادفع، اشحن، واشتري كل خدماتك أونلاين في ثواني، بفودافون كاش، بدون فيزا.':'Pay, top up, and buy all your services online in seconds with Vodafone Cash, no card needed.'};
+const waPanel=document.getElementById('waPanel'),waFab=document.getElementById('waFab'),waPill=document.getElementById('waPill'),waDismiss=document.getElementById('waDismiss');
+waFab.innerHTML=ICON.wa;document.getElementById('waBadge').innerHTML=ICON.wa;document.getElementById('waCtaIcon').innerHTML=ICON.wa+' Chat with us';
+function waSet(open){waPanel.classList.toggle('open',open);waFab.classList.toggle('open',open);waFab.innerHTML=open?ICON.chev:ICON.wa;waPill.classList.toggle('hidden',open);waDismiss.style.display=open?'none':''}
+waFab.onclick=e=>{e.stopPropagation();waSet(!waPanel.classList.contains('open'))};
+waPill.onclick=e=>{e.stopPropagation();waSet(true)};
+document.getElementById('waClose').onclick=()=>waSet(false);
+waDismiss.onclick=e=>{e.stopPropagation();waPill.classList.add('hidden');waDismiss.style.display='none'};
+document.addEventListener('click',e=>{if(waPanel.classList.contains('open')&&!document.getElementById('waWidget').contains(e.target))waSet(false)});
+const SECTIONS=[
+["اشتراكات الذكاء الاصطناعي الرسمية من بوابة دفع SahlaPay","All your AI tools in one place.",AI,[
+["VODAFONE CASH","https://cdn.simpleicons.org/vodafone/E60000","جديد جميع الخدمات<br>من فودافون كاش","https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600","ادفع بفودافون كاش من غير فيزا.","ابدأ من 50 ج","ادفع الآن","red"],
+["BEST SELLER","cho.jpg","ChatGPT<br>Plus - GPT-5","cho.jpg","أسرع رد، صور، كود، وتحليل ملفات، مع GPT-5.","من 450 ج / شهر","اشترك الآن",""],
+["NEW","https://cdn.simpleicons.org/claude/D97757","Claude<br>Claude Pro","cla.jpg","أفضل واحد في الكتابة والكود الطويل.","من 400 جنيه / شهر","اشترك الآن",""],
+["VIDEO AI","https://cdn.simpleicons.org/youtube/FF0000","Flow<br>Google Flow - Veo 3","non.jpg","فيديوهات سينمائية بـ Veo 3 بجودة 4K.","من 500 جنيه / شهر","اشترك الآن",""],
+["TRENDING","https://cdn.simpleicons.org/tiktok/000000","Higgsfield<br>Higgsfield AI","https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600","ترند التيك توك، فيديوهات احترافية.","من 300 ج / شهر","اشترك الآن",""],
+["AVATAR","Hey.jpg","HeyGen<br>HeyGen Avatar","https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600","فيديو بأفاتار بيتكلم زيك.","من 380 ج / شهر","اشترك الآن",""],
+["PRO","Ado.jpg","Adobe<br>Creative Cloud","Ado.jpg","كل برامج أدوبي في حساب واحد.","من 550 ج / شهر","اشترك الآن",""]]],
+["ادوات الابداع","For creators & traders.",AI,[
+["FOR CODERS","https://cdn.simpleicons.org/cursor/000000","Cursor<br>Cursor Pro","https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600","محرر كود بالذكاء الاصطناعي.","من 400 ج / شهر","اشترك الآن",""],
+["BEST FOR ART","mmm.jpg","Midjourney<br>Midjourney Pro","https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600","أقوى أداة رسم بالذكاء الاصطناعي.","من 480 ج / شهر","اشترك الآن",""],
+["PROXIMITY","xxx.jpg","Proximity<br>Proximity","xxx.jpg","اشتراك Proximity المميز.","من 250 ج / شهر","اشترك الآن",""],
+["FOR TRADERS","https://cdn.simpleicons.org/tradingview/2962FF","TradingView<br>TradingView Pro","https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600","شارتات احترافية.","من 320 ج / شهر","اشترك الآن",""],
+["NEW","https://cdn.simpleicons.org/google/4285F4","Google AI<br>Gemini Pro","https://images.unsplash.com/photo-1573804633927-bfcbcd909acd?w=600","اشتراك Gemini Advanced، بحث ذكي، كتابة، وتلخيص.","من 350 ج / شهر","اشترك الآن",""]]],
+["عمالة ال Gamers","Top up your game.",GAME,[
+["TOP SELLER","https://cdn.simpleicons.org/pubg/FFB900","PUBG Mobile<br>شحن شدات","https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600","اشحن شدات PUBG.","من 45 ج","اشحن",""],
+["CLASSIC","crossfire.jpg","CrossFire<br>CrossFire","crossfire.jpg","اشحن ZP كروس فاير.","من 35 ج","اشحن",""],
+["TRENDING","freefire.jpg","Free Fire<br>شحن جواهر","https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=600","اشحن جواهر Free Fire.","من 30 ج","اشحن",""],
+["NEW","https://cdn.simpleicons.org/epicgames/2A2A2A","Fortnite<br>شحن V-Bucks","https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600","اشحن V-Bucks.","من 80 ج","اشحن",""]]],
+["Ways to save.","Right here at SahlaPay.",CH,[
+["STUDENT OFFER","","خصم للطلبة<br>خصم 40% على أول دفع","https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600","بكارنيه الجامعة، أول دفع ليك بـ 150 ج بدل 250 ج.","150 ج بدل 250 ج","اشترك الآن",""],
+["FAMILY","","باقة العائلة<br>لـ 3 أفراد","https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600","ادفع لكل أفراد الأسرة من حساب واحد.","احجز من 1500 ريال","احجز الآن",""]]],
+["Parties & Events.","Book your ticket with SahlaPay.",CH,[
+["ROTANA","https://www.creationgulf.com/wp-content/uploads/2023/06/25-rotana.jpg","حفلة روتانا خليجية<br>ليلة طرب خليجية","https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=600","حفلة روتانا الخليجية، احجز تذكرتك دلوقتي.","من 500 ريال / تذكرة","احجز تذكرتك",""],
+["فنان العرب","https://aghaniaghani.com/wp-content/uploads/2023/07/mhamad-abdo.jpg","حفل محمد عبده<br>فنان العرب","https://www.aljawharamag.com/aljawhara/uploads/2020/05/189961-1715205388.jpg","ليلة استثنائية مع فنان العرب محمد عبده.","من 650 ريال / تذكرة","احجز تذكرتك",""]]],
+["Programs for You.","Start your journey.",CH,[
+["7 DAYS","","برنامج توفير<br>7 أيام للتوفير","https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=600","7 أيام توفير.","مجاني","ابدأ الآن",""],
+["BEST SELLER","","برنامج VIP<br>21 يوم لمزايا VIP","https://images.unsplash.com/photo-1506126279646-a697353d3166?w=600","21 يوم مزايا VIP.","700 ريال","انضم الآن",""]]]];
+document.getElementById('cards').innerHTML=SECTIONS.map(([t,sub,route,cards])=>`<div class="cards-title"><span>${t}</span> <small>${sub}</small></div><div class="row">${cards.map(([tag,icon,name,img,desc,price,btn,cls])=>`<div class="card" onclick="location.href='${route}'"><div class="top"><div class="new">${tag}</div>${icon?`<img class="icon" src="${icon}">`:''}</div><h3>${name}</h3><img class="main" src="${img}"><div class="cdots"><i></i><i></i><i></i><i></i></div><p>${desc}</p><div class="price-row"><span class="price">${price}</span><button class="buy ${cls}">${btn}</button></div></div>`).join('')}</div>`).join('');
 </script>
 </body>
 </html>
